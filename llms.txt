@@ -1,0 +1,26 @@
+# OVLU
+
+> OVLU is a web design studio based in Amman, Jordan, working with brands in Jordan and worldwide. It designs and builds custom websites and online stores with motion and 3D, with no templates.
+
+## What OVLU builds
+- Custom websites for brands and businesses
+- Complete online stores (home, shop with filters, product pages, drop page, bag, about, contact and help pages)
+- Motion and 3D web experiences
+
+## How it works
+1. Imagine (3 to 5 days): learn the brand, customers and competitors, then design a direction and a first screen the client approves.
+2. Build (1 to 3 weeks): build the real site with the client's content, motion and store, shared on a private preview link.
+3. Disrupt: launch, connect the domain and payments, and hand over a guide so the client can change products, photos and text themselves.
+
+Packages are quoted per project; prices are not listed on the site.
+
+## Live work
+- [KOVA, streetwear store](https://ovlu-studio.github.io/stores/kova/)
+- [AURA, perfume store](https://ovlu-studio.github.io/stores/aura/)
+- [TEMPUS, watch store](https://ovlu-studio.github.io/stores/tempus/)
+- 15 one-page demo sites for different kinds of business: aura, clara, drip, ember, forma, haven, iron, klip, lumen, nexa, noir, solace, stride, tempus, veloce
+
+## Contact
+- Website: https://ovlu-studio.github.io/
+- WhatsApp: +962 78 606 8221
+- Location: Amman, Jordan
