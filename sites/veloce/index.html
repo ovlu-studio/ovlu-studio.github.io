@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
+<link rel="stylesheet" href="../../kit.css">
 <style>
   html, body { height: 100%; background: #08090b; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -19,6 +20,61 @@
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
-<script>mountDemo(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'veloce'; }));</script>
+<script src="../../kit.js"></script>
+<script>
+mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'veloce'; }), {
+ "tone": "dark",
+ "nav": [
+  [
+   "Models",
+   "#k-try"
+  ],
+  [
+   "Configure",
+   "#k-more"
+  ],
+  [
+   "Test drive",
+   "#k-end"
+  ]
+ ],
+ "cta": "Book a drive",
+ "try": "Rev the engine",
+ "badge": [
+  "GT-R Corsa",
+  "720 hp"
+ ],
+ "h1": "FEEL IT|*BEFORE YOU*|DRIVE IT.",
+ "lede": "Performance cars, inspected and delivered to your door. Book a 30 minute drive and we bring the keys to you.",
+ "stats": [
+  [
+   "2.9 s",
+   "0 to 100 km/h"
+  ],
+  [
+   "720 hp",
+   "twin turbo V8"
+  ],
+  [
+   "30 min",
+   "test drive"
+  ]
+ ],
+ "manifesto": "We only sell cars we would drive ourselves. Every one is inspected, road tested and handed over with a full tank and a straight answer.",
+ "vars": {
+  "tt": "uppercase",
+  "emst": "normal",
+  "emo": "1",
+  "emc": "var(--ac)",
+  "dw": "800",
+  "h1": "clamp(56px, 8vw, 128px)",
+  "lh": ".86",
+  "tr": "-.01em"
+ },
+ "video": "hero.mp4",
+ "poster": "hero.jpg",
+ "pos": "50% 50%"
+});
+</script>
 </body>
 </html>

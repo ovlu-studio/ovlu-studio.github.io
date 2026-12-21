@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
+<link rel="stylesheet" href="../../kit.css">
 <style>
   html, body { height: 100%; background: #d9d2c5; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -19,6 +20,60 @@
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
-<script>mountDemo(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'forma'; }));</script>
+<script src="../../kit.js"></script>
+<script>
+mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'forma'; }), {
+ "tone": "light",
+ "nav": [
+  [
+   "Sofas",
+   "#k-try"
+  ],
+  [
+   "Tables",
+   "#k-more"
+  ],
+  [
+   "Lighting",
+   "#k-end"
+  ]
+ ],
+ "cta": "Visit the showroom",
+ "try": "Move the lamp",
+ "badge": [
+  "Showroom",
+  "Saturday to Thursday"
+ ],
+ "h1": "Made in oak.|*Made to stay.*",
+ "lede": "Solid oak furniture made in Amman, with a ten year frame warranty. Sit on it in the showroom before you decide.",
+ "stats": [
+  [
+   "10 years",
+   "frame warranty"
+  ],
+  [
+   "Solid",
+   "oak, no veneer"
+  ],
+  [
+   "6 weeks",
+   "made to order"
+  ]
+ ],
+ "manifesto": "We build sofas and tables the slow way, in solid oak with joints you can see. They are made to move house with you, not to be thrown away.",
+ "vars": {
+  "emc": "var(--ac)",
+  "emo": "1",
+  "h1": "clamp(48px, 7.6vw, 120px)",
+  "scrim": "linear-gradient(90deg, rgb(244 242 238 / .92) 0%, rgb(244 242 238 / .7) 38%, rgb(244 242 238 / 0) 62%)",
+  "acont": "start",
+  "align": "start",
+  "talign": "left"
+ },
+ "video": "hero.mp4",
+ "poster": "hero.jpg",
+ "pos": "50% 50%"
+});
+</script>
 </body>
 </html>

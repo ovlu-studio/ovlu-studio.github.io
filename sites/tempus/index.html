@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
+<link rel="stylesheet" href="../../kit.css">
 <style>
   html, body { height: 100%; background: #0b0b0c; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -19,6 +20,59 @@
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
-<script>mountDemo(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'tempus'; }));</script>
+<script src="../../kit.js"></script>
+<script>
+mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'tempus'; }), {
+ "tone": "dark",
+ "nav": [
+  [
+   "Collection",
+   "#k-try"
+  ],
+  [
+   "Manufacture",
+   "#k-more"
+  ],
+  [
+   "Service",
+   "#k-end"
+  ]
+ ],
+ "cta": "Enquire",
+ "try": "Turn off the lights",
+ "badge": [
+  "Meridian",
+  "Automatic, 40 mm"
+ ],
+ "h1": "Time,|*kept by hand.*",
+ "lede": "Mechanical watches assembled by one watchmaker from start to finish, then serviced for life.",
+ "stats": [
+  [
+   "72 h",
+   "power reserve"
+  ],
+  [
+   "40 mm",
+   "steel case"
+  ],
+  [
+   "1",
+   "watchmaker per watch"
+  ]
+ ],
+ "manifesto": "A good watch outlives its owner. Ours are built slowly, tested for weeks and made to be passed on.",
+ "vars": {
+  "emc": "var(--ac)",
+  "emo": "1",
+  "h1": "clamp(48px, 7.4vw, 116px)",
+  "tr": ".01em",
+  "acont": "start"
+ },
+ "acfg": "#111",
+ "video": "hero.mp4",
+ "poster": "hero.jpg",
+ "pos": "50% 100%"
+});
+</script>
 </body>
 </html>

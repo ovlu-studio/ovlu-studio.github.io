@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
+<link rel="stylesheet" href="../../kit.css">
 <style>
   html, body { height: 100%; background: #f4f4f1; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -19,6 +20,62 @@
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
-<script>mountDemo(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'stride'; }));</script>
+<script src="../../kit.js"></script>
+<script>
+mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'stride'; }), {
+ "tone": "light",
+ "nav": [
+  [
+   "Runner 01",
+   "#k-try"
+  ],
+  [
+   "Customs",
+   "#k-more"
+  ],
+  [
+   "Stores",
+   "#k-end"
+  ]
+ ],
+ "cta": "Design your pair",
+ "try": "Colour the shoe",
+ "badge": [
+  "Runner 01",
+  "Made to order"
+ ],
+ "h1": "MAKE|*IT YOURS.*",
+ "lede": "Colour every part of the Runner 01 and get a pair nobody else has. Made to order in ten days.",
+ "stats": [
+  [
+   "10 days",
+   "made to order"
+  ],
+  [
+   "1 of 1",
+   "numbered pair"
+  ],
+  [
+   "Free",
+   "returns on fit"
+  ]
+ ],
+ "manifesto": "Nobody should own your shoes but you. Pick the colours, we stitch them, number them and ship them to your door.",
+ "vars": {
+  "tt": "uppercase",
+  "emst": "normal",
+  "emo": "1",
+  "emc": "var(--ac)",
+  "dw": "800",
+  "h1": "clamp(54px, 8.6vw, 138px)",
+  "lh": ".9",
+  "tr": "-.03em",
+  "acont": "start"
+ },
+ "video": "hero.mp4",
+ "poster": "hero.jpg",
+ "pos": "50% 70%"
+});
+</script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
+<link rel="stylesheet" href="../../kit.css">
 <style>
   html, body { height: 100%; background: #120c09; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -19,6 +20,56 @@
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
-<script>mountDemo(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'ember'; }));</script>
+<script src="../../kit.js"></script>
+<script>
+mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'ember'; }), {
+ "tone": "dark",
+ "nav": [
+  [
+   "Menu",
+   "#k-try"
+  ],
+  [
+   "The fire",
+   "#k-more"
+  ],
+  [
+   "Private dining",
+   "#k-end"
+  ]
+ ],
+ "cta": "Book a table",
+ "try": "Cook a steak",
+ "badge": [
+  "Tonight",
+  "Fire lit at 18:00"
+ ],
+ "h1": "Cooked|*over fire.*",
+ "lede": "A wood fire kitchen in Amman. Dry aged cuts, whole fish and vegetables, cooked over oak and olive wood until one in the morning.",
+ "stats": [
+  [
+   "18:00",
+   "the fire is lit"
+  ],
+  [
+   "30 days",
+   "dry aged beef"
+  ],
+  [
+   "12",
+   "seats at the counter"
+  ]
+ ],
+ "manifesto": "No gas, no shortcuts. Just oak, olive wood and a grill that has not gone cold since we opened. You will smell it before you see it.",
+ "vars": {
+  "emc": "var(--ac)",
+  "emo": "1",
+  "acont": "start"
+ },
+ "video": "hero.mp4",
+ "poster": "hero.jpg",
+ "pos": "50% 80%"
+});
+</script>
 </body>
 </html>
