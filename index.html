@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVLU web studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ovlu.css">
+<link rel="stylesheet" href="demos.css">
+</head>
+<body>
+
+<div class="shut" id="shut" aria-hidden="true"><img src="mark.webp" alt=""><span>Opening the studio</span></div>
+
+<div class="veil" id="veil" aria-hidden="true"><img src="mark.webp" alt=""><span id="veilTxt"></span></div>
+
+<header class="top" id="top">
+  <a class="top__logo" href="#home" aria-label="OVLU home"><img src="mark.webp" alt=""><img class="w" src="word.webp" alt="OVLU"></a>
+  <nav class="top__nav" aria-label="Main">
+    <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#offers">Offers</a>
+  </nav>
+  <a class="btn btn--sm" href="#contact">Start a project</a>
+</header>
+
+<main id="site">
+
+  <section class="intro" id="home">
+    <div class="tag"><b>00</b><span>OVLU / Web studio</span><i>Amman · Worldwide</i></div>
+    <div class="logo3d" id="logo3d" aria-hidden="true">
+      <svg class="logo3d__ring" viewBox="0 0 200 200"><defs><path id="ringp" d="M100 100 m-90 0 a90 90 0 1 1 180 0 a90 90 0 1 1 -180 0"/></defs><text><textPath href="#ringp" textLength="560">IMAGINE · BUILD · DISRUPT · IMAGINE · BUILD · DISRUPT ·</textPath></text></svg>
+      <div class="logo3d__spin"></div>
+    </div>
+    <h1 class="intro__h">
+      <span>Imagine.</span><span>Build.</span><span>Disrupt.</span>
+    </h1>
+    <p class="intro__p">We design and build websites people remember. Custom motion, 3D and stores that sell, made for brands that refuse to look like a template.</p>
+    <div class="intro__cta">
+      <a class="btn" href="#work">See the live stores</a>
+      <a class="btn btn--ghost" href="#contact">Start a project</a>
+    </div>
+    <ul class="intro__stats">
+      <li><b>3</b><span>live stores</span></li>
+      <li><b>0</b><span>templates used</span></li>
+      <li><b>100%</b><span>built for your brand</span></li>
+    </ul>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band__t" id="band"></div></div>
+
+  <section class="work" id="rail-off" hidden style="display:none" aria-hidden="true">
+    <div class="tag"><b>01</b><span>The Rail</span><i>Pull a site off the rail</i></div>
+    <div class="work__head">
+      <h2>15 sites<br>on the rail.</h2>
+      <p>Every site hanging below is a working website for a different kind of business, each built around one idea you can touch. Open one, play with it, then tell us which direction fits your brand.</p>
+    </div>
+    <div class="work__filters" id="filters" role="group" aria-label="Filter concepts"></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Concept websites"></div>
+    <div class="rail__ctl">
+      <button class="arrow" id="railPrev" type="button" aria-label="Previous concepts">←</button>
+      <div class="rail__bar"><i id="railBar"></i></div>
+      <span class="rail__n" id="railN">01 / 15</span>
+      <button class="arrow arrow--fill" id="railNext" type="button" aria-label="Next concepts">→</button>
+    </div>
+  </section>
+
+  <section class="full" id="work">
+    <div class="tag"><b>01</b><span>Our work</span><i>Ready to sell</i></div>
+    <h2>Complete stores.<br>Change the products, launch.</h2>
+    <div class="full__grid">
+      <a href="stores/kova/" target="_blank" rel="noopener" style="--a:#FF3B00"><small>Streetwear</small><b>KOVA</b><span>Shutter opening, runway looks that come apart, a hanger rail and a receipt bag.</span><em>Open the store ↗</em></a>
+      <a href="stores/aura/" target="_blank" rel="noopener" style="--a:#C2761A"><small>Perfume</small><b>AURA</b><span>A studio journey from raw materials to the finished bottle, a colour reel, a scent finder and the real box on every order.</span><em>Open the store ↗</em></a>
+      <a href="stores/tempus/" target="_blank" rel="noopener" style="--a:#0F4D3A"><small>Watches</small><b>TEMPUS</b><span>A journey from the movement to the finished watch, a dial and strap configurator and a try on tool for your wrist.</span><em>Open the store ↗</em></a>
+    </div>
+    <p class="offers__note">Each store has a home page, shop with filters, product pages, drop page, bag, about, contact and help pages.</p>
+  </section>
+
+  <section class="svc" id="services">
+    <div class="tag"><b>02</b><span>Services</span><i>What we build</i></div>
+    <h2>One studio.<br>Everything your site needs.</h2>
+    <ol class="svc__list" id="svc"></ol>
+  </section>
+
+  <section class="proc" id="process">
+    <div class="tag"><b>03</b><span>Process</span><i>Three steps</i></div>
+    <div class="proc__grid">
+      <article><span>01</span><h3>Imagine</h3><p>We learn your brand, your customers and your competitors, then design a direction and a first screen you approve before anything is built.</p><em>3 to 5 days</em></article>
+      <article><span>02</span><h3>Build</h3><p>We build the real site with your content, motion and store. You get a private preview link and watch it come together.</p><em>1 to 3 weeks</em></article>
+      <article><span>03</span><h3>Disrupt</h3><p>We launch, connect your domain and payments, and hand you a guide so you can change products, photos and text yourself.</p><em>Launch day and after</em></article>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="tag"><b>04</b><span>Offers</span><i>Pick a starting point</i></div>
+    <h2>Three ways to work with us.</h2>
+    <div class="offers__grid" id="offers-grid"></div>
+    <div class="brief">
+      <div class="brief__pick">
+        <h3>Or build your own brief.</h3>
+        <p>Tap what you need. Your brief prints on the right, then send it to us in one tap.</p>
+        <div class="brief__chips" id="briefChips" role="group" aria-label="What do you need"></div>
+      </div>
+      <div class="rcpt" id="rcpt" aria-live="polite"></div>
+    </div>
+    <p class="offers__note">Every project is quoted for its scope. Tell us what you need and we reply with a price and a timeline.</p>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="tag"><b>05</b><span>Contact</span><i>We reply within a day</i></div>
+    <h2>Have a brand<br>worth building?</h2>
+    <div class="contact__grid" id="contact-grid"></div>
+  </section>
+
+  <footer class="foot">
+    <p>Imagine. Build. Disrupt.</p>
+    <small>© <span id="yr"></span> OVLU. All stores shown are original demos made by the studio.</small>
+    <div class="foot__giant" aria-hidden="true">OVLU</div>
+  </footer>
+</main>
+
+<div class="stage" id="stage" hidden>
+  <div class="stage__bar">
+    <button class="stage__back" id="stBack" type="button">← OVLU</button>
+    <div class="stage__info"><b id="stNo"></b><span id="stName"></span></div>
+    <div class="stage__nav">
+      <button id="stPrev" type="button" aria-label="Previous concept">←</button>
+      <button id="stNext" type="button" aria-label="Next concept">→</button>
+      <a id="stAlone" href="#" target="_blank" rel="noopener" aria-label="Open this site on its own page" title="Open on its own page">↗</a>
+    </div>
+    <a class="stage__cta" id="stCta" href="#contact">I want this style</a>
+  </div>
+  <div class="stage__scroll" id="stScroll"></div>
+</div>
+
+<script src="demos.js"></script>
+<script src="ovlu.js"></script>
+</body>
+</html>
