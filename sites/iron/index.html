@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../../ovlu.css">
 <link rel="stylesheet" href="../../demos.css">
 <link rel="stylesheet" href="../../kit.css">
+<link rel="stylesheet" href="../../shop.css">
 <style>
   html, body { height: 100%; background: #101010; }
   #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
@@ -21,8 +22,10 @@
 <span class="by">Site by OVLU</span>
 <script src="../../demos.js"></script>
 <script src="../../kit.js"></script>
+<script src="../../catalogs.js"></script>
+<script src="../../shop.js"></script>
 <script>
-mountSite(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'iron'; }), {
+mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'iron'; }), {
  "tone": "dark",
  "nav": [
   [
