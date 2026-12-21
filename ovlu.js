@@ -1,7 +1,7 @@
 /* OVLU main site. Edit CONTACT below with the real details. */
 const CONTACT = {
   whatsapp: '962786068221',          // digits only, with country code
-  whatsappShown: '+962 7 0000 0000',
+  whatsappShown: '+962 78 606 8221',
   instagram: 'ovlu',                 // account name without @
   email: 'hello@ovlu.studio'
 };
@@ -92,8 +92,7 @@ const ALONE = {"noir": "BUm7CfKHSZLnqknC15tjwR", "ember": "8j9R2N9zFfZBRUrkrLSFG
   /* contact */
   $('#contact-grid').innerHTML = `
     <a href="${wa('Hi OVLU, I have a project in mind.')}" target="_blank" rel="noopener"><small>WhatsApp</small><b>${CONTACT.whatsappShown}</b><span>Fastest. Tap to open a chat.</span></a>
-    <a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener"><small>Instagram</small><b>@${CONTACT.instagram}</b><span>See new work and message us.</span></a>
-    <a href="mailto:${CONTACT.email}"><small>Email</small><b>${CONTACT.email}</b><span>For briefs and files.</span></a>`;
+    <a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener"><small>Instagram</small><b>@${CONTACT.instagram}</b><span>See new work and message us.</span></a>`;
 
   /* work rail */
   const rail = $('#rail');
