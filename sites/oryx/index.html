@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORYX sneakers</title>
+<meta name="description" content="ORYX is a concept sneaker store by OVLU web studio. Scroll into the eye of the Arabian oryx to enter the Night Caravan collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Kaushan+Script&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero-1.webp">
+<link rel="stylesheet" href="../../shop.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #060606; color: #f2ede4; }
+  body { font-family: 'Instrument Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 'Instrument Sans', sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  .ox { --hc: #e0a24a; --hfg: #f2ede4; --line: rgb(255 255 255 / .18); --glass: rgb(255 255 255 / .06); background: #060606; color: var(--fg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ox a { color: inherit; text-decoration: none; }
+
+  /* stage: the sticky zoom */
+  .oz { position: relative; height: 820vh; }
+  .oz__stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #060606; }
+  .oz__word { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); margin: 0; font: 400 clamp(120px, 31vw, 520px)/.8 'Archivo Black', Impact, sans-serif; letter-spacing: -.03em; white-space: nowrap; color: #f2ede4;
+    background: linear-gradient(180deg, #fff 10%, var(--hc) 140%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; transition: --hc .9s; will-change: opacity, transform; user-select: none; }
+  .oz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .oz__ui { position: absolute; inset: 0; pointer-events: none; }
+  .oz__ui > * { pointer-events: auto; }
+  .kh__top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 20px clamp(18px, 4vw, 48px); z-index: 5; }
+  .ox-logo { display: inline-flex; align-items: center; gap: 10px; font: 400 20px/1 'Archivo Black', sans-serif; letter-spacing: .06em; }
+  .ox-logo svg { width: 26px; height: 26px; }
+  .ox-nav { display: flex; gap: 4px; margin-left: auto; padding: 5px; border-radius: 99px; background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .ox-nav a { padding: 9px 16px; border-radius: 99px; font: 500 14px/1 'Instrument Sans', sans-serif; color: rgb(242 237 228 / .75); transition: color .2s, background .2s; }
+  .ox-nav a:hover { color: #fff; background: rgb(255 255 255 / .08); }
+  .kh__cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: var(--hc); color: #111 !important; font: 700 14px/1 'Instrument Sans', sans-serif; transition: background .9s, transform .2s; }
+  .kh__cta:hover { transform: translateY(-2px); }
+  .oz__name { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(26px, 6vh, 64px); display: grid; gap: 12px; }
+  .oz__name small { font: 600 11px/1 'Instrument Sans', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--hc); transition: color .9s; }
+  .oz__name b { font: 400 clamp(34px, 4.4vw, 62px)/.9 'Kaushan Script', cursive; color: #fff; }
+  .oz__dots { display: flex; gap: 10px; }
+  .oz__dots button { width: 30px; height: 30px; border-radius: 99px; border: 2px solid transparent; background: none; padding: 3px; cursor: pointer; }
+  .oz__dots button i { display: block; width: 100%; height: 100%; border-radius: 99px; background: var(--c); box-shadow: 0 0 14px var(--c); }
+  .oz__dots button[aria-pressed="true"] { border-color: #fff; }
+  .oz__cue { position: absolute; right: clamp(18px, 4vw, 56px); bottom: clamp(26px, 6vh, 64px); display: flex; align-items: center; gap: 12px; font: 600 12px/1 'Instrument Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+  .oz__mouse { width: 22px; height: 34px; border: 2px solid #fff; border-radius: 12px; position: relative; }
+  .oz__mouse::after { content: ''; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--hc); animation: oxwheel 1.6s ease-in-out infinite; }
+  @keyframes oxwheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(11px); opacity: 0; } 100% { opacity: 0; } }
+  .oz__cap { position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%); text-align: center; opacity: 0; width: min(560px, 88vw); pointer-events: none; }
+  .oz__cap small { display: block; font: 600 11px/1 'Instrument Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--hc); margin-bottom: 12px; }
+  .oz__cap b { font: 400 clamp(24px, 3vw, 42px)/1.08 'Archivo Black', sans-serif; color: #fff; text-shadow: 0 2px 30px rgb(0 0 0 / .6); letter-spacing: -.01em; }
+  .oz__bar { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; gap: 6px; opacity: 0; transition: opacity .4s; }
+  .oz__bar i { width: 26px; height: 3px; border-radius: 3px; background: rgb(255 255 255 / .22); overflow: hidden; position: relative; }
+  .oz__bar i::after { content: ''; position: absolute; inset: 0; background: var(--hc); transform: scaleX(var(--p, 0)); transform-origin: left; }
+  .oz__ui .fade { transition: opacity .3s; }
+
+  /* collection */
+  .oc { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: end; padding: clamp(24px, 5vw, 64px); overflow: hidden; isolation: isolate; }
+  .oc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: -2; }
+  .oc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(6 6 6 / .92) 0%, rgb(6 6 6 / .55) 38%, rgb(6 6 6 / 0) 65%), linear-gradient(0deg, #060606 0%, rgb(6 6 6 / 0) 40%); }
+  .oc__in { max-width: 560px; display: grid; gap: 20px; padding-bottom: 4vh; }
+  .oc__eye { font: 600 12px/1 'Instrument Sans', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #e0a24a; }
+  .oc h2 { margin: 0; font: 400 clamp(72px, 10vw, 150px)/.85 'Kaushan Script', cursive; color: #fff; transform: rotate(-4deg); transform-origin: left; }
+  .oc h2 span { display: inline-block; clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.6, 0, .2, 1); }
+  .oc.in h2 span { clip-path: inset(0 0 0 0); }
+  .oc p { margin: 0; font-size: 17px; line-height: 1.6; color: rgb(242 237 228 / .78); }
+  .oc__row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .oc__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 99px; background: #e0a24a; color: #111 !important; font: 700 15px/1 'Instrument Sans', sans-serif; }
+  .oc__ghost { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .3); font: 600 15px/1 'Instrument Sans', sans-serif; }
+  .oc__spec { display: flex; gap: 28px; margin-top: 8px; font-size: 13px; color: rgb(242 237 228 / .6); }
+  .oc__spec b { display: block; font: 400 22px/1 'Archivo Black', sans-serif; color: #fff; margin-bottom: 6px; }
+
+  .dm-foot { padding: 70px clamp(20px, 5vw, 64px) 0; border-top: 1px solid rgb(255 255 255 / .1); overflow: hidden; text-align: center; }
+  .dm-foot p { color: rgb(242 237 228 / .55); font-size: 13px; margin: 0 0 10px; }
+  .dm-foot .giant { font: 400 clamp(100px, 30vw, 460px)/.78 'Archivo Black', sans-serif; letter-spacing: -.03em; color: rgb(242 237 228 / .07); transform: translateY(10%); user-select: none; }
+
+  /* shop pages: shoes are wide, show them whole */
+  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo, .sx-line__art.is-photo, #app .sx-sumart.is-photo { background: #141416; }
+  #app .sx-card__art.is-photo img, #app .sx-pd__art.is-photo img, .sx-line__art.is-photo img, #app .sx-sumart.is-photo img { object-fit: contain; }
+  #app .sx-card__art.is-photo { aspect-ratio: 1 / 1; }
+  #app .sx-pd__art.is-photo { aspect-ratio: 1 / 1; }
+  .ox .sx-cats__art img { object-fit: cover; opacity: .55; }
+
+  @media (max-width: 860px) {
+    .ox-nav { display: none; }
+    .kh__top .kh__cta { display: none; }
+    .kh__top { gap: 10px; }
+    .oz__word { font-size: 34vw; transform: translate(-50%, -62%); }
+    .oz__cue span { display: none; }
+    .oc img { object-position: 70% 50%; }
+    .oc::before { background: linear-gradient(0deg, #060606 10%, rgb(6 6 6 / .5) 55%, rgb(6 6 6 / .2) 100%); }
+    .oc h2 { font-size: 22vw; }
+  }
+  @media (prefers-reduced-motion: reduce) { .oz__mouse::after { animation: none; } .oc h2 span { transition: none; clip-path: none; } }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<span class="by">Site by OVLU</span>
+<script>
+/* ORYX home: three hero colours, then a scroll zoom through seven stills into the collection. */
+(function () {
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 30 C11 20 9 9 4 2 M21 30 C21 20 23 9 28 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="25" r="2.4" fill="currentColor"/></svg>';
+  const COLORS = [['Sand gold', '#e0a24a'], ['Crimson', '#e5333d'], ['Ice blue', '#55b6ff']];
+  /* frames: image, focal point (0 to 1) the camera zooms into, caption */
+  /* each still: image, focal point the camera zooms into, the same point inside the next still, caption */
+  const FR = [
+    ['img/hero-1.webp', .5, .556, null, [.51, .58]],
+    ['img/z1.webp', .515, .6, ['Look closer', 'The desert lives in its eye.'], [.5, .5]],
+    ['img/z2.webp', .5, .5, ['Go deeper', 'Gold dunes, a night sky inside.'], [.5, .47]],
+    ['img/z3.webp', .5, .45, ['The ring', 'Every pair waits in a circle of light.'], [.48, .46]],
+    ['img/z4.webp', .6, .51, ['Night Caravan', 'Knit upper, a sole that glows volt.'], [.55, .45]],
+    ['img/z5.webp', .53, .41, ['Up close', 'Polished chrome that mirrors Wadi Rum.'], [.5, .36]],
+    ['img/z6.webp', .5, .5, ['Out there', 'Made for long nights in the desert.']]
+  ];
+  const K = 4.2;
+  const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+
+  window.mountSite = function (scroller, d, cfg) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scroller.innerHTML = `<div class="dm ox" style="--bg:${d.v.bg};--fg:${d.v.fg};--ac:${d.v.ac};--mu:${d.v.mu};--df:${d.v.df}">
+      <section class="oz" aria-label="ORYX, enter the collection"><div class="oz__stick">
+        <p class="oz__word" aria-hidden="true">ORYX</p>
+        <canvas aria-hidden="true"></canvas>
+        <div class="oz__ui">
+          <header class="kh__top"><a class="ox-logo" href="#/" aria-label="ORYX home">${LOGO}<span>ORYX</span></a>
+            <nav class="ox-nav" aria-label="Primary">${cfg.nav.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
+            <a class="kh__cta" href="#/shop">${cfg.cta}</a></header>
+          <h1 class="sr">ORYX sneakers, Night Caravan collection</h1><div class="oz__name fade"><small>Night Caravan · New</small><b>Viper Volt</b>
+            <span class="oz__dots" role="group" aria-label="Light colour">${COLORS.map(([n, c], i) => `<button type="button" data-ci="${i}" aria-pressed="${i === 0}" aria-label="${n}" style="--c:${c}"><i></i></button>`).join('')}</span></div>
+          <div class="oz__cue fade" aria-hidden="true"><span>Scroll to enter</span><i class="oz__mouse"></i></div>
+          <div class="oz__bar" aria-hidden="true">${FR.map(() => '<i></i>').join('')}</div>
+          <div class="oz__cap" aria-live="off"><small></small><b></b></div>
+        </div></div></section>
+      <section class="oc" id="collection" aria-label="Night Caravan collection"><img src="img/col.webp" alt="The Viper Volt sneaker on a rock in Wadi Rum at night" loading="lazy">
+        <div class="oc__in"><span class="oc__eye">The collection</span><h2><span>Night Caravan</span></h2>
+          <p>Nine sneakers made for long nights. Knit uppers that breathe in the desert heat, soles that glow under the stars.</p>
+          <div class="oc__row"><a class="oc__btn" href="#/shop">Shop the collection</a><a class="oc__ghost" href="#/p/viper-volt">Viper Volt · 129 JOD</a></div>
+          <div class="oc__spec"><div><b>9</b>new pairs</div><div><b>39 to 46</b>EU sizes</div><div><b>2 JOD</b>delivery</div></div></div></section>
+      <div class="km" hidden></div>
+      <footer class="dm-foot"><p>ORYX is a concept website by OVLU. The brand, products and prices are examples.</p><div class="giant" aria-hidden="true">ORYX</div></footer>
+    </div>`;
+    const root = scroller.firstElementChild, oz = root.querySelector('.oz'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
+    const word = root.querySelector('.oz__word'), fades = root.querySelectorAll('.oz__ui .fade'), cap = root.querySelector('.oz__cap'), bar = root.querySelector('.oz__bar'), bars = [...bar.children];
+    const off = document.createElement('canvas'), octx = off.getContext('2d');
+
+    /* images */
+    const heroes = [1, 2, 3].map((n) => { const im = new Image(); im.src = `img/hero-${n}.webp`; return im; });
+    const imgs = FR.map(([s], i) => { if (!i) return heroes[0]; const im = new Image(); im.decoding = 'async'; im.src = s; return im; });
+    const ready = (im) => im.complete && im.naturalWidth;
+
+    /* hero colour cycle */
+    let ci = 0, cFrom = 0, cAt = 0, auto = !reduce, cycT;
+    const setC = (i, user) => { cFrom = ci; ci = i; cAt = performance.now(); root.style.setProperty('--hc', COLORS[i][1]);
+      root.querySelectorAll('.oz__dots button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); if (user) { auto = false; clearInterval(cycT); } };
+    root.querySelector('.oz__dots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setC(+b.dataset.ci, true); });
+    if (auto) cycT = setInterval(() => setC((ci + 1) % 3), 2600);
+
+    /* layout */
+    let W = 0, H = 0, dpr = 1;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; off.width = cv.width; off.height = cv.height; };
+    size(); addEventListener('resize', size);
+
+    /* draw one still: scale z on top of cover, with its focal point at screen point (px, py) */
+    const place = (im, fx, fy, z, mix, hero) => {
+      const c = hero && W < H ? W * 1.9 / im.naturalWidth : Math.max(W / im.naturalWidth, H / im.naturalHeight), S = c * z, iw = im.naturalWidth * S, ih = im.naturalHeight * S;
+      /* natural position: centred, nudged so the focal point stays on screen */
+      let nx = (W - im.naturalWidth * c) / 2, ny = (H - im.naturalHeight * c) / 2;
+      let fxs = nx + fx * im.naturalWidth * c; const lo = W * .3, hi = W * .7;
+      if (fxs < lo) { nx += Math.min(lo - fxs, -nx); } else if (fxs > hi) { nx -= Math.min(fxs - hi, im.naturalWidth * c - W + nx); }
+      fxs = nx + fx * im.naturalWidth * c; const fys = ny + fy * im.naturalHeight * c;
+      const px = fxs + (W / 2 - fxs) * mix, py = fys + (H / 2 - fys) * mix;
+      return { x: px - fx * iw, y: py - fy * ih, w: iw, h: ih, px, py };
+    };
+    const drawHero = (g, r) => { const now = performance.now(), k = reduce ? 1 : sm((now - cAt) / 900);
+      if (k < 1 && ready(heroes[cFrom])) { g.globalAlpha = 1; g.drawImage(heroes[cFrom], r.x, r.y, r.w, r.h); g.globalAlpha = k; }
+      if (ready(heroes[ci])) g.drawImage(heroes[ci], r.x, r.y, r.w, r.h); g.globalAlpha = 1;
+      const y1 = r.y + r.h, y0 = y1 - r.h * .2, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)');
+      g.globalCompositeOperation = 'destination-out'; g.fillStyle = gr; g.fillRect(0, y0, W, y1 - y0 + 1); g.globalCompositeOperation = 'source-over'; };
+
+    let t = 0, last = -1, vis = true;
+    const progress = () => { const top = oz.offsetTop, span = oz.offsetHeight - scroller.clientHeight; const p = Math.min(1, Math.max(0, (scroller.scrollTop - top) / span));
+      return Math.min(FR.length - 1, Math.max(0, (p - .04) / .9) * (FR.length - 1)); };
+    const frame = () => {
+      if (!vis || root.hidden) return;
+      t = progress();
+      const g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const i = Math.min(FR.length - 1, Math.floor(t)), f = i === FR.length - 1 ? 0 : t - i;
+      const [, fx, fy] = FR[i], z = Math.pow(K, f), r = place(imgs[i], fx, fy, z, sm(f), i === 0);
+      if (i > 0) { g.fillStyle = '#060606'; g.fillRect(0, 0, W, H); }
+      if (i === 0) drawHero(g, r); else if (ready(imgs[i])) g.drawImage(imgs[i], r.x, r.y, r.w, r.h);
+      /* next still grows out of the focal point inside a soft circle */
+      if (f > .42 && i < FR.length - 1 && ready(imgs[i + 1])) {
+        const a = sm((f - .42) / .58), nim = imgs[i + 1], z2 = Math.pow(K, f - 1);
+        const c2 = Math.max(W / nim.naturalWidth, H / nim.naturalHeight), w2 = nim.naturalWidth * c2 * z2, h2 = nim.naturalHeight * c2 * z2;
+        const o = octx; o.setTransform(dpr, 0, 0, dpr, 0, 0); o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H);
+        const to = FR[i][4] || [.5, .5], nat = place(nim, FR[i + 1][1], FR[i + 1][2], 1, 0, false), k = sm((f - .42) / .58);
+        const ax = r.px - to[0] * w2, ay = r.py - to[1] * h2, bx = W / 2 - (W / 2 - nat.x) * z2, by = H / 2 - (H / 2 - nat.y) * z2;
+        o.drawImage(nim, ax + (bx - ax) * k, ay + (by - ay) * k, w2, h2);
+        const R = Math.min(Math.max(W, H) * (.18 + 1.1 * a), (h2 / 2) * (1 - a) + Math.hypot(w2, h2) * .62 * a), gr = o.createRadialGradient(r.px, r.py, R * .35, r.px, r.py, R);
+        gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        o.globalCompositeOperation = 'destination-in'; o.fillStyle = gr; o.fillRect(0, 0, W, H); o.globalCompositeOperation = 'source-over';
+        g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = a; g.drawImage(off, 0, 0); g.globalAlpha = 1;
+      }
+      /* the brand word and hero text leave as the zoom starts */
+      const h = i === 0 ? 1 - sm(f / .5) : 0;
+      word.style.opacity = h; word.style.transform = `translate(-50%, ${innerWidth < 860 ? -62 : -54}%) scale(${1 + (1 - h) * .25})`;
+      fades.forEach((n) => { n.style.opacity = i === 0 ? 1 - sm(f / .25) : 0; n.style.visibility = i === 0 && f < .25 ? 'visible' : 'hidden'; });
+      bar.style.opacity = t > .15 && t < FR.length - 1.05 ? 1 : 0; bars.forEach((b, k) => b.style.setProperty('--p', Math.min(1, Math.max(0, t - k + 1))));
+      /* caption of the current still */
+      const ci2 = f > .5 && i < FR.length - 1 ? i + 1 : i, ff = f > .5 ? f - .5 : f + .5, cc = FR[ci2][3];
+      if (cc) { if (last !== ci2) { cap.querySelector('small').textContent = cc[0]; cap.querySelector('b').textContent = cc[1]; last = ci2; }
+        const show = i === FR.length - 1 ? 1 - sm((scroller.scrollTop - (oz.offsetTop + oz.offsetHeight - scroller.clientHeight * 1.4)) / (scroller.clientHeight * .4)) : Math.min(sm((ff - .2) / .2), 1 - sm((ff - .75) / .2));
+        cap.style.opacity = show; cap.style.transform = `translate(-50%, ${(1 - show) * 14}px)`; } else cap.style.opacity = 0;
+    };
+    let raf; const loop = () => { frame(); raf = requestAnimationFrame(loop); }; loop();
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; }, { root: scroller }).observe(oz);
+
+    /* collection title writes itself when it arrives */
+    const oc = root.querySelector('.oc');
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) oc.classList.add('in'); }, { root: scroller, threshold: .35 }).observe(oc);
+    return () => { cancelAnimationFrame(raf); clearInterval(cycT); };
+  };
+})();
+</script>
+<script>
+window.SHOPS = { oryx: (function () {
+  const I = (n, id, name, price, cat, desc, tag, specs) => ({ id, name, price, cat, desc, tag, img: `img/p${n}.webp`, gallery: [`img/p${n}.webp`], specs });
+  const SP = (u, s) => [['Upper', u], ['Sole', s], ['Weight', '290 g'], ['Fit', 'True to size']];
+  return {
+    tone: 'dark', unit: 'pairs', unitOne: 'pair', cta: ['Shop sneakers', '#/shop'], homeEye: 'Night Caravan', homeTitle: 'Nine pairs. One desert.',
+    shopTitle: 'All sneakers', shopLede: 'Every ORYX pair is built for long days and longer nights. Delivered across Jordan, pay when it reaches you.',
+    cats: ['Glow', 'Runners', 'Retro'], opts: ['EU size', ['39', '40', '41', '42', '43', '44', '45', '46'], 3],
+    featured: ['viper-volt', 'ember', 'glacier', 'dune-cloud'],
+    items: [
+      I(1, 'viper-volt', 'Viper Volt', 129, 'Glow', 'Black knit dotted with volt, a full length glowing sole that shines under the stars. The face of Night Caravan.', 'Night Caravan', SP('Engineered knit', 'Full length glow foam')),
+      I(3, 'ember', 'Ember Pulse', 124, 'Glow', 'Red fading into black, with a red glowing sole you can see from across the street.', 'New', SP('Mesh and knit', 'Red glow foam')),
+      I(7, 'glacier', 'Glacier', 119, 'Glow', 'Ice blue from heel to toe, a clear gel sole and a soft white collar.', '', SP('Knit', 'Clear gel sole')),
+      I(5, 'midnight', 'Midnight', 119, 'Glow', 'All black, smoked sole, black laces. Goes with everything you own.', 'Best seller', SP('Knit', 'Smoked gel sole')),
+      I(4, 'dune-cloud', 'Dune Cloud', 109, 'Runners', 'Cream on cream, a sculpted foam sole that feels like walking on sand.', '', SP('Mesh', 'Sculpted foam')),
+      I(8, 'sunset-rush', 'Sunset Rush', 114, 'Runners', 'Bright desert orange with a chunky wave sole. Made to be seen.', 'New', SP('Mesh', 'Wave foam')),
+      I(2, 'mirage', 'Mirage', 104, 'Retro', 'Silver and red, a 2000s runner with layers of mesh and metallic overlays.', '', SP('Mesh and synthetic', 'Rubber and foam')),
+      I(6, 'wadi', 'Wadi Blue', 104, 'Retro', 'Silver with royal blue overlays and a blue heel loop.', '', SP('Mesh and synthetic', 'Rubber and foam')),
+      I(9, 'petra-wine', 'Petra Wine', 99, 'Retro', 'Deep burgundy with cream stripes, named after the rock at Petra.', '', SP('Mesh and suede', 'Rubber'))
+    ],
+    perks: [['Free delivery over 70 JOD', '2 JOD inside Amman, 3 JOD outside.'], ['Pay on delivery', 'Cash or CliQ, when it reaches you.'], ['7 day returns', 'Unworn, in the box.'], ['Size swap', 'Free, any time in the first 7 days.']],
+    info: [['Delivery', 'Inside Amman 2 JOD, outside Amman 3 JOD, free over 70 JOD. Orders before 4 pm leave the same day.'], ['Returns', 'Unworn and in the original box within 7 days. Size swaps are free.'], ['Payment', 'Cash on delivery or CliQ transfer.']],
+    fee: 2, free: 70,
+    about: { title: 'Born in the desert.', lede: 'ORYX makes sneakers for people who live between the city and the sand.', art: 0,
+      body: ['We named ORYX after the Arabian oryx, the animal that came back from the edge in the deserts of Jordan. It walks all night and never looks tired.', 'Every pair is tested on long walks in Wadi Rum and long nights in Amman: knit that breathes in the heat, soles that stay soft after the hundredth kilometre.', 'Each collection is small and comes in one run. When a colour is gone, we make a new one.'],
+      nums: [['9', 'pairs this season'], ['100 km', 'tested on every model'], ['7', 'day returns']],
+      values: [['Made to walk', 'Comfort first, tested on real distance.'], ['Small runs', 'Every colour is made once.'], ['Fair price', 'Shown up front, delivered to your door.']] },
+    contact: { title: 'Find the store.', lede: 'Try every pair on. Bring your feet, we bring the coffee.', address: ['Abdali Boulevard, level 1', 'Amman, Jordan'], hours: [['Saturday to Thursday', '11:00 to 23:00'], ['Friday', '15:00 to 23:00']], reach: ['Phone and WhatsApp on the real site', 'hello@oryx.example'], topics: ['Sizing', 'An order', 'Something else'] },
+    faq: [['Do they run true to size?', 'Yes. Between sizes, go half up for the Glow models.'], ['Can I swap the size?', 'Free, within 7 days, as long as they are unworn.'], ['Will a colour come back?', 'No. Each colour is made in one run.']]
+  };
+})() };
+</script>
+<script src="../../shop.js"></script>
+<script>
+mountShop(document.getElementById('app'), { id: 'oryx', name: 'ORYX', line: 'Sneakers born in the desert.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 30 C11 20 9 9 4 2 M21 30 C21 20 23 9 28 2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="25" r="2.4" fill="currentColor"/></svg>',
+  v: { bg: '#060606', fg: '#f2ede4', ac: '#e0a24a', mu: '#8b857a', df: "'Archivo Black', Impact, sans-serif" } }, { cta: 'Shop sneakers', brand: 'ORYX' });
+</script>
+</body>
+</html>

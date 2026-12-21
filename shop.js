@@ -170,7 +170,7 @@
     P.item = (it) => {
       const rel = items.filter((x) => x.cat === it.cat && x !== it).concat(items.filter((x) => x.cat !== it.cat)).slice(0, 4);
       const opts = it.opts || S.opts;
-      const gal = it.gallery && it.gallery.length ? it.gallery : null;
+      const gal = it.gallery && it.gallery.length > 1 ? it.gallery : null;
       return `<section class="sx sx-pd"><nav class="sx-crumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><a href="#/shop">${esc(L.shop)}</a><span>/</span><a href="#/shop/${slug(it.cat)}">${esc(it.cat)}</a></nav>
         <div class="sx-pd__grid"><div class="sx-pd__media"><div class="sx-pd__art${it.img ? ' is-photo' : ''}" style="--tb:${tileBg(it)}" data-sxmain>${art(it)}${it.tag ? `<em>${esc(it.tag)}</em>` : ''}</div>
           ${gal ? `<div class="sx-thumbs" role="group" aria-label="Photos">${gal.map((g, i) => `<button type="button" data-sximg="${g}" aria-pressed="${i === 0}" aria-label="Photo ${i + 1}"><img src="${g}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}</div>
