@@ -94,4 +94,5 @@
 /* phones: the still picture keeps clear of the words, and words keep a shade under them */
 @media (max-width: 860px) { .g3.flat .g3-fall { inset: 12% 0 auto; height: 44%; object-fit: contain; } .g3 .g3-ch::before { content: ''; position: absolute; z-index: -1; inset: -90px calc(var(--gut) * -1) -120px; background: linear-gradient(transparent, color-mix(in srgb, var(--bg) var(--shade, 0%), transparent) 38%); opacity: 0; transition: opacity .6s; } .g3 .g3-ch.on::before { opacity: 1; } }
 /* the studio badge must never sit on the buy button */
-@media (max-width: 900px) { body:has(.w-item) .by, body:has(.sx-drawer.open) .by { display: none; } }
+@media (max-width: 900px) { .by { display: none; } }
+@media (max-width: 900px) { .w-acts { flex-wrap: nowrap !important; right: 0; overflow-x: auto; scrollbar-width: none; padding-right: 16px; } .w-acts::-webkit-scrollbar { display: none; } .w-acts button { flex: none; white-space: nowrap; padding: 0 14px; } }

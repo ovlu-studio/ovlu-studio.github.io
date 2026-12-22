@@ -2,82 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOIR ATELIER concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOIR, Drop 07</title>
+<meta name="description" content="NOIR is a concept streetwear label by OVLU web studio. Real cloth with nobody inside it, a zip that closes the page, and a queue of empty clothes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #0a0a0a; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #0a0a0a; --ui: 'Inter', system-ui, sans-serif; --rad: 0px; --card: 0px; } body { font-family: var(--ui); }
+  .no, .sx-page, .w-home { --h1: 400 clamp(56px, 10.6vw, 190px)/.92 'Anton', Impact, sans-serif; --hls: -.012em; }
+  .no { --h: 400 clamp(56px, 10.4vw, 190px)/.92 'Anton', Impact, sans-serif; --logo: 400 27px/1 'Anton', sans-serif; --acfg: #fff; }
+  .no h1, .no h2, .w-home h2, .sx-page h1 { text-transform: uppercase; }
+  .no .c0 { bottom: 50%; transform: translateY(50%); display: grid; gap: 22px; } .no .c0 p { max-width: 30ch; }
+  .no .c1 { left: auto; right: 4vw; bottom: 50%; transform: translateY(50%); display: grid; gap: 22px; } .no .c1 p { max-width: 34ch; }
+  .no .c2 { bottom: 50%; transform: translateY(50%); display: grid; gap: 26px; } .no .c2 h2 { font-size: clamp(50px, 8.2vw, 150px); }
+  .no .c3 { left: 0; right: 0; bottom: 6vh; display: grid; justify-items: center; text-align: center; gap: 6px; } .no .c3 h2 { font-size: clamp(120px, 23vw, 420px); line-height: .82; color: #e10600; } .no .c3 p { max-width: 40ch; background: #0a0a0a; padding: 8px 16px; }
+  .no .c4 { display: grid; gap: 24px; }
+  .fx-tag i { background: #e10600; box-shadow: 0 0 0 5px #e1060044; border-radius: 0; }
+  .w-grid { grid-template-columns: repeat(12, 1fr); gap: 10px; } .w-grid .w-card { grid-column: span 4; transition: background .2s; } .w-grid .w-card:nth-child(5n+1) { grid-column: span 7; } .w-grid .w-card:nth-child(5n+2) { grid-column: span 5; } .w-grid .w-card:hover { background: #e10600; }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .no-sz { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; align-items: center; } .no-sz svg { width: 100%; max-height: 62vh; } .no-sz path { transition: d .35s cubic-bezier(.3,1.4,.5,1); } .no-sz > div { display: grid; gap: 22px; } .no-sz label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-weight: 500; } .no-sz label b { font: 400 34px/1 'Anton', sans-serif; } .no-sz label input { grid-column: 1 / -1; } .no-f { display: flex; } .no-f button { flex: 1; min-height: 52px; border: 1px solid #ece8df55; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; } .no-f button[aria-pressed=true] { background: #ece8df; color: #0a0a0a; } .no-sz p { font-size: 20px; min-height: 3em; }
+  .no-ck { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } .no-ck > div { background: #161616; padding: 2vw 1.4vw; display: grid; gap: 8px; } .no-ck b { font: 400 clamp(56px, 13vw, 240px)/.9 'Anton', sans-serif; font-variant-numeric: tabular-nums; } .no-ck > div:last-child b { color: #ff2a1c; } .no-ck span { color: #b3aea4; }
+  @media (max-width: 900px) { .no { --h: 400 21vw/.94 'Anton', sans-serif; } .no .g3-ch.c0, .no .g3-ch.c1, .no .g3-ch.c2, .no .g3-ch.c3, .no .g3-ch.c4 { bottom: 26px; transform: none; gap: 12px; left: 20px; right: 20px; justify-items: start; text-align: left; } .no .g3-ch { --shade: 80%; } .no .c2 h2 { font-size: 17vw; } .no .c3 h2 { font-size: 40vw; } .no .c3 p { padding: 0; background: none; } .w-grid .w-card, .w-grid .w-card:nth-child(n) { grid-column: span 6; } .w-grid .w-card:nth-child(5n+1) { grid-column: span 12; } .no-sz { grid-template-columns: 1fr; } .no-ck { grid-template-columns: 1fr 1fr; } .no-ck b { font-size: 26vw; } .no-ck > div { padding: 16px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'noir'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Drop 004",
-   "#k-try"
-  ],
-  [
-   "Archive",
-   "#k-more"
-  ],
-  [
-   "Stores",
-   "#k-end"
-  ]
- ],
- "cta": "Shop the drop",
- "try": "See the looks",
- "badge": [
-  "Drop 004",
-  "Members get it first"
- ],
- "h1": "NO LOGOS.|*NO RESTOCK.*",
- "lede": "Twelve pieces cut in black and bone, made in runs of 200. When a piece sells out, it is gone for good.",
- "stats": [
-  [
-   "200",
-   "pieces per run"
-  ],
-  [
-   "12",
-   "looks this season"
-  ],
-  [
-   "0",
-   "restocks, ever"
-  ]
- ],
- "manifesto": "We cut in black because it never lies. Every seam shows, every fold holds, and nothing is made twice. Wear it until it tells your story.",
- "vars": {
-  "tt": "uppercase",
-  "emst": "normal",
-  "emo": "1",
-  "emc": "var(--ac)",
-  "h1": "clamp(56px, 9.5vw, 160px)",
-  "lh": ".88",
-  "tr": "0em"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "60% 50%",
- "posm": "72% 50%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'noir', name: 'NOIR', line: 'Heavy clothes for people who are not here yet.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M8 44V4h9l14 25V4h9v40h-9L17 19v25z"/></svg>',
+  v: { bg: '#0a0a0a', fg: '#ece8df', ac: '#e10600', mu: '#a8a399', df: "'Anton', Impact, sans-serif" } }, { cta: 'Join the queue', brand: 'NOIR' });
 </script>
 </body>
 </html>
