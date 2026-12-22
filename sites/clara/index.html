@@ -2,79 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLARA DENTAL concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CLARA dental clinic</title>
+<meta name="description" content="CLARA is a concept dental clinic by OVLU web studio. Turn a tooth, travel into a jaw, and ride up a wall of treatments.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #f5fafc; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #eef6f7; --ui: 'Outfit', system-ui, sans-serif; --rad: 999px; --card: 28px; } body { font-family: var(--ui); }
+  .cl, .sx-page, .w-home { --h1: 500 clamp(44px, 7vw, 120px)/.96 'Outfit', sans-serif; --hls: -.045em; }
+  .cl { --h: 500 clamp(44px, 7.2vw, 124px)/.96 'Outfit', sans-serif; --logo: 600 25px/1 'Outfit', sans-serif; --acfg: #fff; }
+  .cl .c0 { bottom: 50%; transform: translateY(50%); display: grid; gap: 24px; } .cl .c0 h1 { max-width: 4.6em; } .cl .c0 p { max-width: 32ch; }
+  .cl .c1 { bottom: 50%; transform: translateY(50%); } .cl .c1 h2 { font-size: clamp(80px, 15vw, 260px); max-width: 3em; line-height: .86; }
+  .cl .c2 { left: 0; right: 0; bottom: 7vh; display: grid; justify-items: center; text-align: center; gap: 16px; } .cl .c2 h2 { font-size: clamp(36px, 4.6vw, 78px); } .cl .c2 p { max-width: 44ch; }
+  .cl .c3 { bottom: 50%; transform: translateY(50%); display: grid; gap: 24px; } .cl .c3 h2 { max-width: 4.8em; } .cl .c4 { display: grid; gap: 22px; }
+  .fx-tag i { background: #0f9bb5; box-shadow: 0 0 0 6px #0f9bb533; }
+  .w-grid { grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; } .w-grid .w-card { background: #fff; border-radius: 34px; padding: 18px 18px 24px; transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; } .w-grid .w-card:nth-child(3n+2) { margin-top: 70px; } .w-grid .w-card:nth-child(3n) { margin-top: 140px; } .w-grid .w-card:hover { transform: translateY(-12px); box-shadow: 0 34px 60px -30px #0f2b3a66; }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .cl-sh { display: grid; justify-items: center; gap: 14px; text-align: center; } .cl-t { display: flex; align-items: flex-start; gap: 3px; width: min(860px, 100%); padding: clamp(14px, 3vw, 38px) clamp(12px, 4vw, 54px) 46px; border-radius: 40px; background: linear-gradient(#c9736e, #a64f4d 46%, #3b1416 80%); box-shadow: inset 0 20px 40px #0003; } .cl-t i { display: block; border-radius: 34% 34% 42% 42% / 16% 16% 30% 30%; background: radial-gradient(60% 34% at 36% 26%, #ffffffd9, #fff0 70%), linear-gradient(90deg, #0000001f, #0000 22%, #0000 78%, #00000024), linear-gradient(#0000 60%, #ffffff66), var(--c, #eee); background-color: var(--c, #eee); transition: background-color .4s; box-shadow: 0 8px 12px -6px #0006; } .cl-sh output { font: 500 clamp(40px, 6vw, 92px)/1 'Outfit', sans-serif; letter-spacing: -.04em; } .cl-sh p { max-width: 46ch; min-height: 3em; }
+  .cl-pl { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; align-items: start; } .cl-pl > div { display: grid; gap: 10px; } .cl-pl label { display: grid; grid-template-columns: 24px 64px 1fr auto; gap: 16px; align-items: center; background: #fff; border-radius: 22px; padding: 8px 24px 8px 20px; cursor: pointer; font-size: 18px; min-height: 80px; } .cl-pl label:has(input:checked) { box-shadow: inset 0 0 0 2px var(--ac); } .cl-pl input { width: 22px; height: 22px; accent-color: var(--ac); } .cl-pl img { width: 64px; height: 64px; object-fit: contain; } .cl-pl aside { position: sticky; top: 100px; background: #0f2b3a; color: #f5fafc; border-radius: 34px; padding: clamp(24px, 3vw, 44px); display: grid; gap: 14px; } .cl-pl output { font: 500 clamp(48px, 6vw, 96px)/1 'Outfit', sans-serif; letter-spacing: -.05em; }
+  .cl-tm { display: grid; justify-items: center; gap: 22px; text-align: center; } .cl-q { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(440px, 84vw); aspect-ratio: 1; } .cl-q i { background: linear-gradient(0deg, var(--ac) calc(var(--f, 0) * 100%), #fff 0); } .cl-q i:nth-child(1) { border-radius: 100% 12px 12px 12px; } .cl-q i:nth-child(2) { border-radius: 12px 100% 12px 12px; } .cl-q i:nth-child(3) { border-radius: 12px 12px 12px 100%; order: 3; } .cl-q i:nth-child(4) { border-radius: 12px 12px 100% 12px; order: 4; } .cl-q b { position: absolute; inset: 0; margin: auto; width: 46%; height: 46%; border-radius: 50%; background: #0f2b3a; color: #fff; display: grid; place-items: center; font: 500 clamp(34px, 5vw, 60px)/1 'Outfit', sans-serif; font-variant-numeric: tabular-nums; } .cl-tm p { font-size: 22px; min-height: 1.5em; }
+  @media (max-width: 900px) { .cl { --h: 500 13vw/.98 'Outfit', sans-serif; } .cl .g3-ch.c0, .cl .g3-ch.c1, .cl .g3-ch.c2, .cl .g3-ch.c3 { bottom: 26px; transform: none; gap: 12px; left: 20px; right: 20px; justify-items: start; text-align: left; } .cl .c1 h2 { font-size: 26vw; } .cl .c2 h2 { font-size: 10.4vw; } .w-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; } .w-grid .w-card { padding: 10px 10px 16px; border-radius: 22px; margin-top: 0 !important; } .w-grid .w-card:nth-child(2n) { margin-top: 34px !important; } .cl-pl { grid-template-columns: 1fr; } .cl-pl aside { position: static; } .cl-pl label { grid-template-columns: 24px 52px 1fr auto; gap: 10px; padding: 6px 16px; font-size: 16px; } .cl-pl img { width: 52px; height: 52px; } .cl-t i { height: calc(var(--k, 1) * 18vw) !important; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'clara'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Treatments",
-   "#k-try"
-  ],
-  [
-   "Doctors",
-   "#k-more"
-  ],
-  [
-   "Prices",
-   "#k-end"
-  ]
- ],
- "cta": "Book a visit",
- "try": "Tap the tooth",
- "badge": [
-  "Open today",
-  "Until 9 pm"
- ],
- "h1": "Gentle care.|*No waiting.*",
- "lede": "A dental clinic where you get a time and we keep it. Same day emergencies, clear prices and free parking.",
- "stats": [
-  [
-   "Same day",
-   "emergencies"
-  ],
-  [
-   "9 pm",
-   "open until"
-  ],
-  [
-   "Free",
-   "parking"
-  ]
- ],
- "manifesto": "Most people put off the dentist because of the wait and the surprise bill. We fixed both. You know the time and the price before you sit down.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(48px, 7.4vw, 116px)",
-  "dw": "500",
-  "tr": "-.04em"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 50%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'clara', name: 'CLARA', line: 'A small clinic with a tall wall and nothing to hide.', logo: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c5-3 8 1 12 1s7-4 12-1c7 4 5 13 2 19-2 5-2 15-6 15s-3-13-8-13-4 13-8 13-4-10-6-15C7 20 5 11 12 7z"/></svg>',
+  v: { bg: '#eef6f7', fg: '#0f2b3a', ac: '#0b7f95', mu: '#54707c', df: "'Outfit', system-ui, sans-serif" } }, { cta: 'Take the lift', brand: 'CLARA' });
 </script>
 </body>
 </html>
