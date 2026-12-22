@@ -2,82 +2,42 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VELOCE concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VELOCE cars</title>
+<meta name="description" content="VELOCE is a concept car showroom by OVLU web studio. Walk around a real-time 3D car, open it, paint it, start it and book a drive at your door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:ital,wght@0,600;0,800;1,800&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #08090b; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #050608; --ui: 'Sofia Sans', system-ui, sans-serif; --rad: 3px; --card: 3px; } body { font-family: var(--ui); }
+  .ve, .sx-page, .w-home { --h1: italic 800 clamp(64px, 11vw, 190px)/.82 'Sofia Sans Extra Condensed', sans-serif; --hls: -.02em; } .w-b h1, .w-b h2, .sx-title h1, .w-hall__t h1, .w-info h1 { text-transform: none; }
+  .ve { --shade: 78%; --h: italic 800 clamp(64px, 12.4vw, 216px)/.8 'Sofia Sans Extra Condensed', sans-serif; --hls: -.025em; --logo: italic 800 30px/1 'Sofia Sans Extra Condensed', sans-serif; --acfg: #fff; }
+  .ve .c0 { bottom: 46px; display: grid; gap: 22px; } .ve .c0 h1 { max-width: 4.6em; } .ve-side { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; } .ve-side p { max-width: 30ch; }
+  .ve .c1 { top: 15vh; bottom: auto; display: flex; justify-content: space-between; gap: 30px; align-items: start; } .ve .c1 h2 { font-size: clamp(56px, 8vw, 140px); } .ve .c1 p { max-width: 26ch; padding-top: 10px; }
+  .ve .c2 { display: grid; gap: 14px; } .ve .c3 { bottom: 40px; text-align: center; } .ve .c3 h2 { font-size: clamp(120px, 27vw, 480px); letter-spacing: -.05em; } .ve-kmh { font-variant-numeric: tabular-nums; }
+  .ve .c4 { inset: 13vh 0 0; padding-inline: 20px; align-content: start; display: grid; gap: 24px; justify-items: center; text-align: center; } .ve .c4 h2 { font-size: clamp(80px, 15vw, 260px); } .ve-bar { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; position: absolute; left: 20px; right: 20px; bottom: 40px; } .ve-sw { display: flex; gap: 12px; margin-right: 16px; } .ve-sw button { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--c); box-shadow: inset 0 3px 8px #fff7, inset 0 -5px 10px #0009; cursor: pointer; transition: transform .3s; } .ve-sw button[aria-pressed="true"] { transform: scale(.8); box-shadow: 0 0 0 5px #050608, 0 0 0 7px #fff; }
+  .fx-tag i { background: #ff1e2d; box-shadow: 0 0 0 5px #ff1e2d44; } .fx-tag b { font: italic 800 24px/1 'Sofia Sans Extra Condensed'; }
+  .w-hall__t { left: 50%; transform: translateX(-50%); text-align: center; bottom: auto; top: 100px; width: 90%; } .w-hall__t p { margin-inline: auto; } .w-hall.moved .w-hall__t { transform: translate(-50%, -40px); }
+  .w-grid { grid-template-columns: 1fr; gap: 0; } .w-grid:not(.w-grid--home) .w-card { border-top: 1px solid #ffffff22; } .w-grid:not(.w-grid--home) .w-card > a { display: grid; grid-template-columns: 1.1fr 1.2fr .8fr; align-items: center; gap: 3vw; } .w-grid:not(.w-grid--home) .w-spin { grid-column: 2; grid-row: 1 / 3; margin: -40px 0; } .w-grid:not(.w-grid--home) .w-card__t { grid-column: 1; grid-row: 1 / 3; display: block; } .w-card__t b { display: block; font: italic 800 clamp(34px, 5.6vw, 96px)/.9 'Sofia Sans Extra Condensed' !important; } .w-card__t span { font-size: 18px; } .w-grid:not(.w-grid--home) .w-card p { grid-column: 3; grid-row: 1 / 3; font-size: 17px; } .w-card em { top: 14px; } .w-grid--home { grid-template-columns: repeat(4, 1fr); gap: 24px; } .w-grid--home .w-card__t b { font-size: 34px !important; }
+  .b-spin .w-spin.big, .w-cmp .w-spin { margin: -60px 0; } .b-steps i { font: italic 800 90px/1 'Sofia Sans Extra Condensed'; } .w-ring .w-spin { margin: -20px 0 -50px; } .w-ring b { font: italic 800 34px/1 'Sofia Sans Extra Condensed'; } .b-links b, .b-list dt, .w-deck b, .w-all a { font-family: 'Sofia Sans Extra Condensed' !important; font-weight: 800 !important; font-style: italic !important; }
+  .w-tool { display: grid; gap: 22px; } .ve-pay output { font: italic 800 clamp(70px, 9vw, 150px)/.85 'Sofia Sans Extra Condensed'; display: block; } .ve-pay span, .w-tool small { color: var(--mu); } .ve-r { display: grid; gap: 4px; } .ve-r span { display: flex; justify-content: space-between; } input[type=range] { accent-color: #ff1e2d; min-height: 44px; width: 100%; }
+  .sx-page select, .sx-page input, .sx-page textarea, .w-home select, .w-home input { border-radius: 3px !important; } .w-home .sx-f { display: grid; gap: 8px; } .w-home select { font: 500 16px/1.3 var(--ui); color: var(--fg); background: #ffffff12; border: 1px solid #ffffff22; padding: 12px; }
+  @media (max-width: 900px) { .ve { --h: italic 800 23vw/.8 'Sofia Sans Extra Condensed', sans-serif; } .ve .c0 { bottom: 74px; } .ve .c1 { display: block; top: 100px; } .ve .c1 h2 { font-size: 19vw; } .ve .c1 p { padding-top: 20px; } .ve .c3 { bottom: 90px; } .ve .c3 h2 { font-size: 36vw; line-height: .8; } .ve .c4 { top: 100px; } .ve .c4 h2 { font-size: 24vw; } .ve-bar { bottom: 70px; } .ve-sw { margin: 0 0 8px; }
+    .w-grid:not(.w-grid--home) .w-card > a { display: block; } .w-grid:not(.w-grid--home) .w-spin { margin: -20px 0 -50px; } .w-grid--home { grid-template-columns: 1fr 1fr; } .w-grid--home .w-card__t b { font-size: 28px !important; } .w-grid:not(.w-grid--home) .w-card { padding-bottom: 20px; } .b-spin .w-spin.big { margin: -40px 0; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'veloce'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Models",
-   "#k-try"
-  ],
-  [
-   "Configure",
-   "#k-more"
-  ],
-  [
-   "Test drive",
-   "#k-end"
-  ]
- ],
- "cta": "Book a drive",
- "try": "Rev the engine",
- "badge": [
-  "GT-R Corsa",
-  "720 hp"
- ],
- "h1": "FEEL IT|*BEFORE YOU*|DRIVE IT.",
- "lede": "Performance cars, inspected and delivered to your door. Book a 30 minute drive and we bring the keys to you.",
- "stats": [
-  [
-   "2.9 s",
-   "0 to 100 km/h"
-  ],
-  [
-   "720 hp",
-   "twin turbo V8"
-  ],
-  [
-   "30 min",
-   "test drive"
-  ]
- ],
- "manifesto": "We only sell cars we would drive ourselves. Every one is inspected, road tested and handed over with a full tank and a straight answer.",
- "vars": {
-  "tt": "uppercase",
-  "emst": "normal",
-  "emo": "1",
-  "emc": "var(--ac)",
-  "dw": "800",
-  "h1": "clamp(56px, 8vw, 128px)",
-  "lh": ".86",
-  "tr": "-.01em"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 50%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'veloce', name: 'VELOCE', line: 'One car, built your way, brought to your door.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M4 36 18 12h9L13 36zM21 36 35 12h9L30 36z"/></svg>',
+  v: { bg: '#050608', fg: '#f2f3f5', ac: '#e3101f', mu: '#8b929d', df: "'Sofia Sans Extra Condensed', sans-serif" } }, { cta: 'See the showroom', brand: 'VELOCE' });
 </script>
 </body>
 </html>
