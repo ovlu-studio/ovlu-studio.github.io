@@ -2,77 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMBER concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EMBER fire kitchen</title>
+<meta name="description" content="EMBER is a concept fire restaurant by OVLU web studio. Blow on the coals, walk along eight metres of fire and have your order branded in oak.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #120c09; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #120c09; --ui: 'Figtree', system-ui, sans-serif; --rad: 3px; --card: 3px; } body { font-family: var(--ui); background: #120c09; }
+  .em, .sx-page, .w-home { --h1: 600 clamp(46px, 8.4vw, 150px)/.9 'Fraunces', Georgia, serif; --hls: -.045em; }
+  .em { --h: 600 clamp(46px, 8vw, 142px)/.9 'Fraunces', Georgia, serif; --logo: 700 25px/1 'Fraunces', serif; --acfg: #1a0a04; }
+  .em h1, .em h2 { letter-spacing: -.045em; text-shadow: 0 2px 40px #120c0999; } .em .c0 { display: grid; gap: 20px; } .em .c0 h1 { font-size: 1.35em; font-size: clamp(64px, 12.5vw, 220px); } .em-s { display: flex; gap: 34px; align-items: center; } .em-s p { max-width: 28ch; margin: 0; }
+  .em .c1 { bottom: 50%; transform: translateY(50%); } .em .c1 h2 { max-width: 4.2em; } .em .c2 { left: auto; right: 3vw; bottom: 50%; transform: translateY(50%); display: grid; gap: 22px; } .em .c2 h2 { max-width: 4.6em; } .em .c2 p { max-width: 34ch; }
+  .em .c3 { bottom: 50%; transform: translateY(50%); } .em .c3 h2 { max-width: 4.4em; } .em .c4 { display: grid; gap: 22px; } .fx-tag i { background: #ff5a1f; box-shadow: 0 0 0 5px #ff5a1f33, 0 0 24px #ff5a1f; }
+  /* the menu is read like a list, the pictures sit in the margin */
+  .w-grid { grid-template-columns: 1fr; gap: 0; } .w-card { border-top: 1px solid #f3e6d633; } .w-card:last-child { border-bottom: 1px solid #f3e6d633; } .w-card a { display: grid !important; grid-template-columns: 200px 1.3fr 1fr; gap: 4vw; align-items: center; padding: 14px 0; transition: padding .45s cubic-bezier(.2,.9,.2,1), background .4s; } .w-card a > :first-child { width: 200px; border-radius: 3px; overflow: hidden; } .w-card__t { font-size: 20px; } .w-card__t b { font: 600 clamp(28px, 3.8vw, 62px)/1 'Fraunces', serif !important; letter-spacing: -.03em; } .w-card p { margin: 0; justify-self: end; } @media (hover: hover) { .w-card a:hover { padding-left: 2vw; background: linear-gradient(90deg, #ff5a1f26, transparent 60%); } }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: #ff5a1f; width: 100%; min-height: 44px; }
+  .em-dn { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; align-items: center; } .em-cut { height: min(46vh, 360px); border-radius: 46% 54% 44% 56% / 30% 34% 60% 62%; position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, var(--c) 0, var(--c) var(--w), #a0705a calc(var(--w) + 20%), #6b3c24 86%, #2a130a 97%); box-shadow: inset 0 0 0 10px #251008, inset 0 14px 40px #0008, 0 30px 60px #000a; } .em-cut i { position: absolute; inset: 0; background: repeating-linear-gradient(96deg, #ffffff12 0 1px, transparent 1px 7px), repeating-linear-gradient(92deg, #00000014 0 2px, transparent 2px 11px), radial-gradient(circle at 34% 30%, #fff4 0, transparent 22%); }
+  .em-dn b { font: 600 clamp(70px, 11vw, 190px)/.85 'Fraunces', serif; color: #ff5a1f; letter-spacing: -.05em; display: block; } .em-dn output { font: 600 clamp(28px, 3.4vw, 52px)/1 'Fraunces', serif; display: block; margin: 12px 0 8px; }
+  .em-ht { position: relative; } .em-ht canvas { width: 100%; height: min(66vh, 560px); display: block; border-radius: 3px; touch-action: pan-y; cursor: grab; } .em-ht div { position: absolute; left: 24px; bottom: 20px; pointer-events: none; } .em-ht output { font: 600 clamp(56px, 9vw, 150px)/.9 'Fraunces', serif; letter-spacing: -.05em; } .em-ht p { margin: 6px 0 0; font-weight: 500; }
+  @media (max-width: 900px) { .em .g3-ch { --shade: 86%; } .em { --h: 600 14vw/.92 'Fraunces', serif; } .em .g3-ch.c0, .em .g3-ch.c1, .em .g3-ch.c2, .em .g3-ch.c3 { bottom: 26px; transform: none; gap: 14px; left: 20px; right: 20px; } .em .g3-ch.c0 h1 { font-size: 21vw; } .em-s { display: grid; gap: 16px; justify-items: start; } .w-grid { grid-template-columns: 1fr !important; gap: 0 !important; } .w-card a { grid-template-columns: 104px 1fr; gap: 4px 18px; padding: 12px 0; } .w-card a > :first-child { width: 104px; grid-row: span 2; } .w-card p { justify-self: start; } .em-dn { grid-template-columns: 1fr; } .em-cut { height: 220px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'ember'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Menu",
-   "#k-try"
-  ],
-  [
-   "The fire",
-   "#k-more"
-  ],
-  [
-   "Private dining",
-   "#k-end"
-  ]
- ],
- "cta": "Book a table",
- "try": "Cook a steak",
- "badge": [
-  "Tonight",
-  "Fire lit at 18:00"
- ],
- "h1": "Cooked|*over fire.*",
- "lede": "A wood fire kitchen in Amman. Dry aged cuts, whole fish and vegetables, cooked over oak and olive wood until one in the morning.",
- "stats": [
-  [
-   "18:00",
-   "the fire is lit"
-  ],
-  [
-   "30 days",
-   "dry aged beef"
-  ],
-  [
-   "12",
-   "seats at the counter"
-  ]
- ],
- "manifesto": "No gas, no shortcuts. Just oak, olive wood and a grill that has not gone cold since we opened. You will smell it before you see it.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "acont": "start"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 80%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'ember', name: 'EMBER', line: 'One long fire, eight seats round another.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M25 2c5 11 17 16 17 28 0 10-8 16-18 16S6 40 6 30c0-6 4-9 6-15 4 3 6 6 6 9 5-5 8-13 7-22Z"/></svg>',
+  v: { bg: '#120c09', fg: '#f3e6d6', ac: '#ff5a1f', mu: '#b09a86', df: "'Fraunces', Georgia, serif" } }, { cta: 'Walk along the pit', brand: 'EMBER' });
 </script>
 </body>
 </html>
