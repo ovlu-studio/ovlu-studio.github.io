@@ -2,81 +2,35 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AURA perfume house</title>
+<meta name="description" content="AURA is a concept perfume house by OVLU web studio. A giant flower opens in real-time 3D with the bottle inside, and every scent brings its own weather.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
 <style>
-  html, body { height: 100%; background: #170f1c; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #ffd6cc; --ui: 'Outfit', system-ui, sans-serif; } body { font-family: var(--ui); }
+  .au { --h: 400 clamp(44px, 7.8vw, 138px)/.98 'Gloock', serif; --hls: -.035em; --logo: 400 25px/1 'Gloock', serif; --giant: 400 clamp(90px, 27vw, 430px)/.8 'Gloock', serif; --acfg: #fff; } .au .g3-ch p { font-size: 19px; }
+  .au .c0, .au .c1, .au .c2, .au .c3 { text-align: center; } .au .c0 p { margin: 18px auto 0; } .au .c2 h2 { font-size: clamp(34px, 4.6vw, 80px); } .au .c3 { bottom: 0; top: 0; display: grid; align-content: center; } .au .c3 h2 { font-size: clamp(64px, 14.5vw, 270px); color: #fff; text-shadow: 0 6px 60px #7a122c66; }
+  .au .c4 { display: grid; gap: 16px; justify-items: start; } .au .c4 h2 { font-size: clamp(60px, 9vw, 160px); } .au .c4 p { max-width: 26ch; }
+  .au-pick { display: flex; flex-wrap: wrap; gap: 8px; max-width: 460px; } .au-pick button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px 0 8px; border: 0; border-radius: 99px; background: #ffffff8c; color: #3a1018; font: 500 15px/1 var(--ui); cursor: pointer; transition: background .25s; } .au-pick button[aria-pressed="true"] { background: #3a1018; color: #fff; } .au-pick i { width: 30px; height: 30px; border-radius: 50% 50% 50% 8px; background: linear-gradient(45deg, var(--c), var(--d)); }
+  .au-tag { font: 500 17px/1 var(--ui); color: #3a1018; } .au-tag { translate: -50% 0; }
+  .au.flat .g3-ch, .au.flat .kh__top { color: #fff4ec; text-shadow: 0 1px 26px #2a0906; } .au.flat .g3-b.alt { color: #fff4ec !important; }
+  @media (max-width: 860px) { .au { --h: 400 13vw/1 'Gloock', serif; } .au .c3 h2 { font-size: 21vw; } .au .c2 h2 { font-size: 10vw; } .au .c4 h2 { font-size: 19vw; } .au .g3-ch p { font-size: 17px; } .au-pick button { padding: 0 13px 0 7px; min-height: 44px; font-size: 14px; } .au-pick i { width: 26px; height: 26px; } .au-tag { font-size: 14px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
+<script src="app.js"></script>
 <script src="../../catalogs.js"></script>
 <script src="../../shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'aura'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Collection",
-   "#k-try"
-  ],
-  [
-   "Atelier",
-   "#k-more"
-  ],
-  [
-   "Refill",
-   "#k-end"
-  ]
- ],
- "cta": "Start your scent",
- "try": "Pick three notes",
- "badge": [
-  "Atelier",
-  "Blended to order"
- ],
- "h1": "Compose|*your aura.*",
- "lede": "A perfume house where every bottle is blended for one person. Choose three notes and our perfumer does the rest.",
- "stats": [
-  [
-   "3",
-   "notes you choose"
-  ],
-  [
-   "50 ml",
-   "numbered bottle"
-  ],
-  [
-   "48 h",
-   "blended and sealed"
-  ]
- ],
- "manifesto": "A scent should not smell like everyone in the room. Ours is mixed by hand, numbered and signed, and it only exists once.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(52px, 8.4vw, 132px)",
-  "lh": ".9",
-  "scrim": "radial-gradient(60% 55% at 50% 48%, rgb(0 0 0 / .55), rgb(0 0 0 / 0) 75%), linear-gradient(180deg, rgb(0 0 0 / .35), rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .6))",
-  "scrimm": "linear-gradient(180deg, rgb(0 0 0 / .55), rgb(0 0 0 / .5) 55%, rgb(0 0 0 / .72))"
- },
- "acfg": "#1a1208",
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 60%"
-});
+SHOPS.aura.tone = 'light';
+mountShop(document.getElementById('app'), { id: 'aura', name: 'AURA', line: 'Perfume, slowly.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 C20 9 20 14 16 18 C12 14 12 9 16 3 Z M4 12 C11 12 15 15 16 20 C10 21 5 18 4 12 Z M28 12 C27 18 22 21 16 20 C17 15 21 12 28 12 Z M16 20 L16 29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+  v: { bg: '#fbeae3', fg: '#3a1018', ac: '#b80d3c', mu: '#80595c', df: "'Gloock', Georgia, serif" } }, { cta: 'Shop scents', brand: 'AURA' });
 </script>
 </body>
 </html>

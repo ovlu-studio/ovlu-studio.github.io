@@ -2,243 +2,39 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAQR watches</title>
-<meta name="description" content="SAQR is a concept watch store by OVLU web studio. Dive with the falcon from above the clouds to the desert floor and land on the Hunter collection.">
+<meta name="description" content="SAQR is a concept watch store by OVLU web studio. A falcon made of sand flies over the desert, falls apart and becomes a watch, in real-time 3D.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero-1.webp">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
 <style>
-  html, body { height: 100%; margin: 0; background: #0d0a07; color: #f6efe3; }
-  body { font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 'Manrope', sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
-  .sq { --hc: #f0b85a; --line: rgb(255 255 255 / .22); --glass: rgb(20 14 8 / .28); background: #0d0a07; color: var(--fg); }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .sq a { color: inherit; text-decoration: none; }
-
-  /* the dive */
-  .sd { position: relative; height: 900vh; }
-  .sd__stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d0a07; }
-  .sd canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .sd__ui { position: absolute; inset: 0; pointer-events: none; }
-  .sd__ui > * { pointer-events: auto; }
-  .sd__word { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); margin: 0; font: 600 clamp(110px, 26vw, 420px)/.8 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; white-space: nowrap; color: #fff; user-select: none; pointer-events: none; text-shadow: 0 0 60px rgb(255 255 255 / .35); }
-  .kh__top { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 22px; padding: 20px clamp(18px, 4vw, 48px); z-index: 5; }
-  .sq-logo { display: inline-flex; align-items: center; gap: 10px; font: 800 17px/1 'Manrope', sans-serif; letter-spacing: .32em; }
-  .sq-logo svg { width: 28px; height: 28px; }
-  .sq-nav { display: flex; gap: 4px; margin-left: auto; padding: 5px; border-radius: 99px; background: var(--glass); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  .sq-nav a { padding: 9px 16px; border-radius: 99px; font: 600 14px/1 'Manrope', sans-serif; color: rgb(255 255 255 / .85); transition: background .2s; }
-  .sq-nav a:hover { background: rgb(255 255 255 / .14); }
-  .kh__cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #fff; color: #17120c !important; font: 700 14px/1 'Manrope', sans-serif; transition: transform .2s; }
-  .kh__cta:hover { transform: translateY(-2px); }
-  .sd__name { position: absolute; left: clamp(18px, 4vw, 56px); bottom: clamp(26px, 6vh, 64px); display: grid; gap: 12px; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
-  .sd__name small { font: 700 11px/1 'Manrope', sans-serif; letter-spacing: .24em; text-transform: uppercase; }
-  .sd__name b { font: 500 italic clamp(38px, 4.6vw, 66px)/.9 'Cormorant Garamond', serif; }
-  .sd__dots { display: flex; gap: 10px; align-items: center; }
-  .sd__dots button { min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--glass); color: #fff; font: 600 12px/1 'Manrope', sans-serif; cursor: pointer; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  .sd__dots button[aria-pressed="true"] { background: #fff; color: #17120c; }
-  .sd__cue { position: absolute; right: clamp(18px, 4vw, 56px); bottom: clamp(26px, 6vh, 64px); display: flex; align-items: center; gap: 12px; font: 700 12px/1 'Manrope', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
-  .sd__arrow { width: 2px; height: 46px; background: rgb(255 255 255 / .35); position: relative; overflow: hidden; border-radius: 2px; }
-  .sd__arrow::after { content: ''; position: absolute; left: 0; top: -40%; width: 100%; height: 40%; background: #fff; animation: sqfall 1.5s cubic-bezier(.5, 0, .5, 1) infinite; }
-  @keyframes sqfall { to { top: 100%; } }
-
-  /* HUD: altimeter, bezel, speed lines */
-  .sd__hud { position: absolute; inset: 0; pointer-events: none !important; opacity: 0; }
-  .sd__alt { position: absolute; right: clamp(16px, 3.4vw, 48px); top: 50%; transform: translateY(-50%); display: grid; justify-items: end; gap: 8px; font: 700 11px/1 'Manrope', sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-  .sd__alt b { font: 800 clamp(28px, 3.2vw, 46px)/1 'Manrope', sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 20px rgb(0 0 0 / .4); }
-  .sd__tape { width: 3px; height: 34vh; border-radius: 3px; background: rgb(255 255 255 / .2); position: relative; }
-  .sd__tape i { position: absolute; left: -5px; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 99px; background: var(--hc); box-shadow: 0 0 0 4px rgb(255 255 255 / .25); }
-  .sd__bezel { position: absolute; left: 50%; top: 50%; width: min(78vh, 82vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
-  .sd__bezel svg { width: 100%; height: 100%; display: block; }
-  .sd__speed { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 9vw, rgb(255 255 255 / .5) 9vw calc(9vw + 1px), transparent calc(9vw + 1px) 17vw); -webkit-mask: linear-gradient(180deg, transparent, #000 30% 70%, transparent); mask: linear-gradient(180deg, transparent, #000 30% 70%, transparent); opacity: 0; }
-  .sd__cap { position: absolute; left: clamp(18px, 4vw, 56px); bottom: 9vh; width: min(360px, 74vw); opacity: 0; pointer-events: none !important; text-shadow: 0 2px 26px rgb(0 0 0 / .45); }
-  .sd__cap::before { content: ''; position: absolute; inset: -90px -140px -120px -120px; z-index: -1; background: radial-gradient(closest-side, rgb(13 10 7 / .55), rgb(13 10 7 / 0)); }
-  .sd__cap small { display: block; font: 700 11px/1 'Manrope', sans-serif; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 14px; }
-  .sd__cap b { display: block; font: 500 clamp(34px, 4vw, 60px)/1 'Cormorant Garamond', serif; }
-  .sd__ui .fade { transition: opacity .3s; }
-
-  /* collection */
-  .sc { position: relative; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: clamp(24px, 5vw, 64px); overflow: hidden; isolation: isolate; }
-  .sc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; z-index: -2; }
-  .sc::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(13 10 7 / .78) 0%, rgb(13 10 7 / .35) 40%, rgb(13 10 7 / 0) 62%), linear-gradient(0deg, #0d0a07 0%, rgb(13 10 7 / 0) 30%); }
-  .sc__in { max-width: 540px; display: grid; gap: 20px; }
-  .sc__eye { font: 700 12px/1 'Manrope', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--hc); }
-  .sc h2 { margin: 0; font: 500 clamp(76px, 10vw, 156px)/.82 'Cormorant Garamond', serif; color: #fff; overflow: hidden; }
-  .sc h2 span { display: inline-block; transform: translateY(105%); transition: transform 1.2s cubic-bezier(.2, .7, .1, 1); }
-  .sc.in h2 span { transform: none; }
-  .sc p { margin: 0; font-size: 17px; line-height: 1.6; color: rgb(246 239 227 / .82); }
-  .sc__row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .sc__btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 99px; background: #f0b85a; color: #17120c !important; font: 700 15px/1 'Manrope', sans-serif; }
-  .sc__ghost { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 99px; border: 1px solid rgb(255 255 255 / .35); font: 600 15px/1 'Manrope', sans-serif; }
-  .sc__spec { display: flex; gap: 28px; margin-top: 6px; font-size: 13px; color: rgb(246 239 227 / .65); }
-  .sc__spec b { display: block; font: 600 26px/1 'Cormorant Garamond', serif; color: #fff; margin-bottom: 6px; }
-
-  .dm-foot { padding: 70px clamp(20px, 5vw, 64px) 0; border-top: 1px solid rgb(255 255 255 / .1); overflow: hidden; text-align: center; }
-  .dm-foot p { color: rgb(246 239 227 / .55); font-size: 13px; margin: 0 0 10px; }
-  .dm-foot .giant { font: 600 clamp(100px, 30vw, 460px)/.78 'Cormorant Garamond', serif; letter-spacing: .04em; color: rgb(246 239 227 / .07); transform: translateY(10%); user-select: none; }
-
-  /* shop pages: watch photos sit on warm sand */
-  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo, .sx-line__art.is-photo, #app .sx-sumart.is-photo { background: #d9c7a8; }
-  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo { aspect-ratio: 1 / 1; }
-  .sq .sx-cats__art img { object-fit: cover; opacity: .6; }
-
-  @media (max-width: 860px) {
-    .sq-nav { display: none; }
-    .kh__top .kh__cta { display: none; }
-    .sd__word { font-size: 31vw; top: 27%; }
-    .sd__cue span { display: none; }
-    .sd__alt { top: 84px; transform: none; }
-    .sd__tape { display: none; }
-    .sd__cap { bottom: 90px; }
-    .sc { align-items: end; }
-    .sc img { object-position: 72% 50%; }
-    .sc::before { background: linear-gradient(0deg, #0d0a07 12%, rgb(13 10 7 / .45) 55%, rgb(13 10 7 / .1) 100%); }
-    .sc h2 { font-size: 24vw; }
-  }
-  @media (prefers-reduced-motion: reduce) { .sd__arrow::after { animation: none; } .sc h2 span { transition: none; transform: none; } }
+  :root { --page: #f0c98d; --ui: 'Manrope', system-ui, sans-serif; } body { font-family: var(--ui); }
+  .sq { --h: 400 clamp(44px, 7.4vw, 128px)/.95 'Marcellus', serif; --hls: -.045em; --logo: 400 24px/1 'Marcellus', serif; --giant: 400 clamp(90px, 26vw, 420px)/.8 'Marcellus', serif; --acfg: #fff; }
+  .sq .g3-pin { background: #f0c98d; } .sq .g3-ch { color: #2b1405; } .sq .g3-ch p { font-weight: 550; }
+  .sq .c0 { display: grid; gap: 26px; } .sq .c0 h1 { max-width: 4.2em; } .sq-side { display: grid; gap: 22px; justify-items: start; } .sq .c0 p { max-width: 27ch; }
+  .sq .c1 { text-align: center; color: #fff4df !important; } .sq .c1 h2 { font-size: clamp(38px, 6.4vw, 112px); }
+  .sq .c2 h2 { max-width: 6em; color: #fff0d6; } .sq .c3, .sq .c4 { display: grid; gap: 20px; color: #fff0d6 !important; } .sq .c3 h2, .sq .c4 h2 { max-width: 5em; }
+  .sq .c5 { display: grid; gap: 18px; justify-items: start; color: #fff0d6 !important; }
+  .sq-pick { display: flex; flex-wrap: wrap; gap: 8px; } .sq-pick button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 9px; border: 0; border-radius: 99px; background: #2b1405a8; color: #fff0d6; font: 600 14px/1 var(--ui); cursor: pointer; } .sq-pick button[aria-pressed="true"] { background: #fff0d6; color: #2b1405; } .sq-pick i { width: 32px; height: 32px; border-radius: 50%; background: var(--c); border: 6px solid var(--d); }
+  .sq .c5 .g3-b:not(.alt) { background: #fff0d6; color: #2b1405 !important; }
+  .sq .kh__top { color: #2b1405; } .sq .kh__top .kh__cta { background: #2b1405; color: #fff0d6; }
+  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo, .sx-line__art.is-photo, #app .sx-sumart.is-photo { background: #d9c7a8; } #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo { aspect-ratio: 1 / 1; } .sq .sx-cats__art img { object-fit: cover; }
+  @media (max-width: 860px) { .sq { --h: 400 12.6vw/.98 'Marcellus', serif; } .sq .c1 h2 { font-size: 11vw; } .sq .g3-pin::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(transparent, #e8a45f99 60%); pointer-events: none; } .sq .c1, .sq .c2, .sq .c3, .sq .c4, .sq .c5 { text-shadow: 0 1px 24px #5a1f05cc; } .sq .c5 .g3-b, .sq-pick { text-shadow: none; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script>
-/* SAQR home: the camera falls with the falcon, from above the clouds to a gloved wrist. */
-(function () {
-  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 C9 10 13 12 16 17 C19 12 23 10 30 12 C25 13 21 16 17.4 24 L16 28 L14.6 24 C11 16 7 13 2 12 Z" fill="currentColor"/></svg>';
-  const SKY = [['Dawn', '#f0b85a'], ['Noon', '#cfe3f2'], ['Dusk', '#ff6a4d']];
-  /* stills, top of the sky to the wrist: image, caption, altitude in metres */
-  const FR = [
-    ['img/hero-1.webp', null, 4000],
-    ['img/d1.webp', ['4000 m', 'It folds its wings.'], 3200],
-    ['img/d2.webp', ['Through the cloud', 'Faster than the wind.'], 2100],
-    ['img/d3.webp', ['The canyon', 'The desert rises to meet it.'], 900],
-    ['img/d4.webp', ['The stone dial', 'Twelve stones, one shadow.'], 120],
-    ['img/d5.webp', ['Landing', 'Right on time.'], 2],
-    ['img/d6.webp', ['Hunter', 'Steel, sapphire, a falcon on the dial.'], 0]
-  ];
-  const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-  const ticks = () => { let s = ''; for (let k = 0; k < 60; k++) { const a = k * 6 * Math.PI / 180, big = k % 5 === 0, r1 = big ? 41 : 44, r2 = 47.5;
-    s += `<line x1="${50 + r1 * Math.sin(a)}" y1="${50 - r1 * Math.cos(a)}" x2="${50 + r2 * Math.sin(a)}" y2="${50 - r2 * Math.cos(a)}" stroke="#fff" stroke-opacity="${big ? .9 : .45}" stroke-width="${big ? .7 : .3}"/>`; }
-    return s + '<circle cx="50" cy="50" r="48.6" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".3"/><path d="M50 1.5 l2.4 4.2 h-4.8 z" fill="var(--hc)"/>'; };
-
-  window.mountSite = function (scroller, d, cfg) {
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    scroller.innerHTML = `<div class="dm sq" style="--bg:${d.v.bg};--fg:${d.v.fg};--ac:${d.v.ac};--mu:${d.v.mu};--df:${d.v.df}">
-      <section class="sd" aria-label="SAQR, dive with the falcon"><div class="sd__stick">
-        <canvas aria-hidden="true"></canvas>
-        <p class="sd__word" aria-hidden="true">SAQR</p>
-        <canvas class="sd__fg" aria-hidden="true"></canvas>
-        <div class="sd__ui">
-          <div class="sd__hud" aria-hidden="true"><i class="sd__speed"></i><div class="sd__bezel"><svg viewBox="0 0 100 100">${ticks()}</svg></div>
-            <div class="sd__alt"><span>Altitude</span><b>4000 m</b><span class="sd__tape"><i></i></span></div></div>
-          <header class="kh__top"><a class="sq-logo" href="#/" aria-label="SAQR home">${LOGO}<span>SAQR</span></a>
-            <nav class="sq-nav" aria-label="Primary">${cfg.nav.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</nav>
-            <a class="kh__cta" href="#/shop">${cfg.cta}</a></header>
-          <h1 class="sr">SAQR watches, the Hunter collection</h1>
-          <div class="sd__name fade"><small>The Hunter collection</small><b>Saker 40</b>
-            <span class="sd__dots" role="group" aria-label="Time of day">${SKY.map(([n], i) => `<button type="button" data-ci="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</span></div>
-          <div class="sd__cue fade" aria-hidden="true"><span>Scroll to dive</span><i class="sd__arrow"></i></div>
-          <div class="sd__cap"><small></small><b></b></div>
-        </div></div></section>
-      <section class="sc" id="collection" aria-label="Hunter collection"><img src="img/col.webp" alt="A falcon landing on a leather glove beside a SAQR watch in the desert" loading="lazy">
-        <div class="sc__in"><span class="sc__eye">The collection</span><h2><span>Hunter</span></h2>
-          <p>Nine watches built like the falcon: light, exact and fast. Sapphire crystal, automatic movements, made to be worn in the sun.</p>
-          <div class="sc__row"><a class="sc__btn" href="#/shop">Shop the collection</a><a class="sc__ghost" href="#/p/saker-40">Saker 40 · 340 JOD</a></div>
-          <div class="sc__spec"><div><b>9</b>watches</div><div><b>100 m</b>water resistant</div><div><b>2 years</b>warranty</div></div></div></section>
-      <div class="km" hidden></div>
-      <footer class="dm-foot"><p>SAQR is a concept website by OVLU. The brand, products and prices are examples.</p><div class="giant" aria-hidden="true">SAQR</div></footer>
-    </div>`;
-    const root = scroller.firstElementChild, sd = root.querySelector('.sd'), cv = root.querySelector('canvas'), ctx = cv.getContext('2d'), fgc = root.querySelector('.sd__fg'), fx = fgc.getContext('2d'), word = root.querySelector('.sd__word');
-    const fades = root.querySelectorAll('.sd__ui .fade'), cap = root.querySelector('.sd__cap'), hud = root.querySelector('.sd__hud');
-    const alt = hud.querySelector('b'), knob = hud.querySelector('.sd__tape i'), bezel = hud.querySelector('svg'), speed = hud.querySelector('.sd__speed');
-
-    const heroes = [1, 2, 3].map((n) => { const im = new Image(); im.src = `img/hero-${n}.webp`; return im; });
-    const birds = [1, 2, 3].map((n) => { const im = new Image(); im.src = `img/falcon-${n}.webp`; return im; });
-    const imgs = FR.map(([s], i) => { if (!i) return heroes[0]; const im = new Image(); im.decoding = 'async'; im.src = s; return im; });
-    const ready = (im) => im.complete && im.naturalWidth;
-
-    /* time of day on the hero */
-    let ci = 0, cFrom = 0, cAt = 0, auto = !reduce, cycT;
-    const setC = (i, user) => { cFrom = ci; ci = i; cAt = performance.now(); root.style.setProperty('--hc', SKY[i][1]);
-      root.querySelectorAll('.sd__dots button').forEach((b, k) => b.setAttribute('aria-pressed', k === i)); if (user) { auto = false; clearInterval(cycT); } };
-    root.querySelector('.sd__dots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setC(+b.dataset.ci, true); });
-    if (auto) cycT = setInterval(() => setC((ci + 1) % 3), 3000);
-
-    let W = 0, H = 0, dpr = 1;
-    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = fgc.width = W * dpr; cv.height = fgc.height = H * dpr; };
-    size(); addEventListener('resize', size);
-
-    /* cover-fit with a scale and a vertical shift (in screen heights) */
-    const FX = [.5, .5, .5, .5, .5, .5, .43];
-    const put = (g, im, z, dy, src) => { if (!ready(im)) return; const c = Math.max(W / im.naturalWidth, H / im.naturalHeight) * z, w = im.naturalWidth * c, h = im.naturalHeight * c;
-      g.drawImage(src || im, Math.min(0, Math.max(W - w, W / 2 - FX[imgs.indexOf(im)] * w)), (H - h) / 2 + dy * H, w, h); };
-    /* one small copy of each still, smeared downward once, mixed in while falling: a smooth motion blur */
-    const smears = new Map(), smear = (im) => { let n = smears.get(im); if (n || !ready(im)) return n; n = document.createElement('canvas'); n.width = 640; n.height = 360; const q = n.getContext('2d');
-      for (let k = 0; k < 26; k++) { q.globalAlpha = 1 / (k + 1); const o = (k - 13) * 1.7; q.drawImage(im, 0, -24 + o, 640, 408); } smears.set(im, n); return n; };
-    const blurPut = (g, im, z, dy, s) => { put(g, im, z, dy); const n = !reduce && s > .03 && smear(im); if (n) { const a0 = g.globalAlpha; g.globalAlpha = a0 * s * .8; put(g, im, z, dy, n); g.globalAlpha = a0; } };
-    /* hero: on phones the whole wingspan has to fit, so the sky is stretched above it and the clouds sink into the dark below */
-    const hrect = (im, z, dy, e) => { const cover = Math.max(W / im.naturalWidth, H / im.naturalHeight), tall = W < H, c = (tall ? W * 1.34 / im.naturalWidth * (1 - e) + cover * e : cover) * z;
-      const w = im.naturalWidth * c, h = im.naturalHeight * c; return [(W - w) / 2, (H - h) / 2 + dy * H + (tall ? H * .05 * (1 - e) : 0), w, h]; };
-    const strips = new Map(), strip = (im) => { let n = strips.get(im); if (!n) { n = document.createElement('canvas'); n.width = 5; n.height = 1; const q = n.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(im, 0, 0, im.naturalWidth, 30, 0, 0, 5, 1); strips.set(im, n); } return n; };
-    const sky = (g, im, z, dy, e) => { if (!ready(im)) return; const [x, y, w, h] = hrect(im, z, dy, e), nw = im.naturalWidth, nh = im.naturalHeight;
-      if (y > 0) g.drawImage(strip(im), 0, 0, 5, 1, x, 0, w, y + 1); g.drawImage(im, x, y, w, h);
-      if (W < H && y + h < H) { const y0 = y + h * .62; g.drawImage(im, 0, nh - 3, nw, 3, x, y + h - 1, w, H - y - h + 1); const gr = g.createLinearGradient(0, y0, 0, y + h); gr.addColorStop(0, 'rgba(13,10,7,0)'); gr.addColorStop(1, 'rgba(13,10,7,1)'); g.fillStyle = gr; g.fillRect(0, y0, W, H - y0); } };
-    const hero = (g, z, dy, s, e) => { const k = reduce ? 1 : sm((performance.now() - cAt) / 1100);
-      if (k < 1) { sky(g, heroes[cFrom], z, dy, e); g.globalAlpha = k; } sky(g, heroes[ci], z, dy, e); g.globalAlpha = 1; };
-    /* the falcon again, on its own layer, so the name sits between it and the sky */
-    let fgOn = false;
-    const bird = (h, z, dy, e) => { if (h < .01) { if (fgOn) { fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fgc.width, fgc.height); fgOn = false; } return; }
-      fgOn = true; fx.setTransform(dpr, 0, 0, dpr, 0, 0); fx.clearRect(0, 0, W, H); const k = reduce ? 1 : sm((performance.now() - cAt) / 1100);
-      if (k < 1 && ready(birds[cFrom])) { fx.globalAlpha = 1; fx.drawImage(birds[cFrom], ...hrect(birds[cFrom], z, dy, e)); }
-      if (ready(birds[ci])) { fx.globalAlpha = k; fx.drawImage(birds[ci], ...hrect(birds[ci], z, dy, e)); } fx.globalAlpha = 1; };
-
-    const progress = () => { const span = sd.offsetHeight - scroller.clientHeight, p = Math.min(1, Math.max(0, (scroller.scrollTop - sd.offsetTop) / span));
-      return Math.min(1, Math.max(0, (p - .03) / .92)) * (FR.length - 1); };
-    let last = -1, vis = true;
-    const frame = () => {
-      if (!vis || root.hidden) return;
-      const t = progress(), g = ctx, n = FR.length - 1;
-      const i = Math.min(n, Math.floor(t)), f = i === n ? 0 : Math.min(1, Math.max(0, (t - i - .12) / .8)), e = sm(f);
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#0d0a07'; g.fillRect(0, 0, W, H);
-      /* falling: the current still pushes in and rises off the top, the next one comes up from below */
-      const s = Math.pow(Math.sin(Math.PI * f), 1.6), drawI = (k, z, dy, sp) => (k === 0 ? hero(g, z, dy, sp, e) : blurPut(g, imgs[k], z, dy, sp));
-      drawI(i, 1 + .5 * e, -.24 * e, s);
-      if (i < n && f > .25) { const a = sm((f - .25) / .6); g.globalAlpha = a; drawI(i + 1, 1.3 - .3 * e, .12 * (1 - e), s); g.globalAlpha = 1; }
-      /* a bright flash of cloud in the middle of each fall */
-      if (!reduce && i < n) { g.fillStyle = `rgba(255,248,236,${.22 * s * s})`; g.fillRect(0, 0, W, H); }
-
-      /* hero text leaves, the HUD arrives */
-      const h = i === 0 ? 1 - sm(f / .3) : 0;
-      bird(h, 1 + .5 * e, -.24 * e, e); word.style.opacity = h; word.style.transform = `translate(-50%, ${-(1 - h) * 30}%)`;
-      fades.forEach((el) => { el.style.opacity = h; el.style.visibility = h > .01 ? 'visible' : 'hidden'; });
-      const hudOn = t < .15 ? sm(t / .15) : t > n - .4 ? 1 - sm((t - n + .4) / .3) : 1;
-      hud.style.opacity = hudOn; speed.style.opacity = s * .8;
-      const m = i < n ? FR[i][2] + (FR[i + 1][2] - FR[i][2]) * e : 0;
-      alt.textContent = `${Math.round(m).toLocaleString('en')} m`; knob.style.top = `${(1 - m / 4000) * 100}%`;
-      bezel.style.transform = `rotate(${-t * 30}deg) scale(${1 + .05 * s})`;
-      /* caption of the still in view */
-      const cc = f > .5 && i < n ? i + 1 : i, ff = f > .5 ? f - .5 : f + .5, txt = FR[cc][1];
-      if (txt && !(cc === 0)) { if (last !== cc) { cap.querySelector('small').textContent = txt[0]; cap.querySelector('b').textContent = txt[1]; last = cc; }
-        const show = i === n ? 1 : Math.min(sm((ff - .15) / .2), 1 - sm((ff - .8) / .15)); cap.style.opacity = show; cap.style.marginTop = `${(1 - show) * 16}px`; }
-      else cap.style.opacity = 0;
-    };
-    let raf; const loop = () => { frame(); raf = requestAnimationFrame(loop); }; loop();
-    new IntersectionObserver(([en]) => { vis = en.isIntersecting; }, { root: scroller }).observe(sd);
-    const sc = root.querySelector('.sc');
-    new IntersectionObserver(([en]) => { if (en.isIntersecting) sc.classList.add('in'); }, { root: scroller, threshold: .35 }).observe(sc);
-    return () => { cancelAnimationFrame(raf); clearInterval(cycT); };
-  };
-})();
-</script>
+<script src="app.js"></script>
 <script>
 window.SHOPS = { saqr: (function () {
   const I = (n, id, name, price, cat, desc, tag, specs) => ({ id, name, price, cat, desc, tag, img: `img/p${n}.webp`, gallery: [`img/p${n}.webp`], specs });
   const SP = (cs, mv, wr) => [['Case', cs], ['Movement', mv], ['Crystal', 'Sapphire'], ['Water', wr]];
   return {
-    tone: 'dark', unit: 'watches', unitOne: 'watch', cta: ['Shop watches', '#/shop'], homeEye: 'The Hunter collection', homeTitle: 'Nine watches. One falcon.',
+    tone: 'light', unit: 'watches', unitOne: 'watch', cta: ['Shop watches', '#/shop'], homeEye: 'The Hunter collection', homeTitle: 'Nine watches. One falcon.',
     shopTitle: 'All watches', shopLede: 'Every SAQR watch has sapphire crystal and a two year warranty. Delivered across Jordan, pay when it reaches you.',
     cats: ['Hunter', 'Desert', 'Night'], opts: ['Strap size', ['S (15 to 17 cm)', 'M (17 to 19 cm)', 'L (19 to 21 cm)'], 1],
     featured: ['saker-40', 'emerald', 'sahara-gold', 'deep-navy'],
@@ -268,7 +64,7 @@ window.SHOPS = { saqr: (function () {
 <script src="../../shop.js"></script>
 <script>
 mountShop(document.getElementById('app'), { id: 'saqr', name: 'SAQR', line: 'Watches made like the falcon.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 C9 10 13 12 16 17 C19 12 23 10 30 12 C25 13 21 16 17.4 24 L16 28 L14.6 24 C11 16 7 13 2 12 Z" fill="currentColor"/></svg>',
-  v: { bg: '#0d0a07', fg: '#f6efe3', ac: '#f0b85a', mu: '#9a8f7e', df: "'Cormorant Garamond', Georgia, serif" } }, { cta: 'Shop watches', brand: 'SAQR' });
+  v: { bg: '#f3dcb4', fg: '#2b1405', ac: '#b4430f', mu: '#7a5a3a', df: "'Marcellus', Georgia, serif" } }, { cta: 'Shop watches', brand: 'SAQR' });
 </script>
 </body>
 </html>

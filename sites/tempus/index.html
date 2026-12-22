@@ -2,80 +2,37 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TEMPUS concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEMPUS watches</title>
+<meta name="description" content="TEMPUS is a concept watch store by OVLU web studio. Take a real-time 3D watch apart, layer by layer, and put it back together.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:wght@500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
 <style>
-  html, body { height: 100%; background: #0b0b0c; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #050607; --ui: 'Instrument Sans', system-ui, sans-serif; } body { font-family: var(--ui); }
+  .tp { --h: 400 clamp(46px, 7.6vw, 132px)/.94 'Bodoni Moda', serif; --hls: -.04em; --logo: 500 23px/1 'Bodoni Moda', serif; --acfg: #04150d; }
+  .tp .c0 { display: grid; gap: 26px; } .tp .c0 h1 { max-width: 5em; } .tp-side { display: grid; gap: 22px; justify-items: start; } .tp p { color: #c3c9c6; }
+  .tp .c1, .tp .c4 { display: grid; gap: 20px; } .tp .c1 h2, .tp .c4 h2 { max-width: 5.4em; }
+  .tp .c2 { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; } .tp .c2 h2 { font-size: clamp(38px, 5vw, 84px); }
+  .tp .c3 { display: grid; justify-items: end; gap: 20px; text-align: right; } .tp .c3 h2 { max-width: 5em; }
+  .tp .c5 { display: grid; gap: 18px; justify-items: start; }
+  .tp-pick button { width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0; background: conic-gradient(var(--c), var(--d), var(--c), var(--d), var(--c)); box-shadow: inset 0 0 0 1px #fff4; cursor: pointer; transition: box-shadow .25s; } .tp-pick button[aria-pressed="true"] { box-shadow: 0 0 0 3px #050607, 0 0 0 5px #fff; }
+  .tp-tag { color: #e6ebe8; transform-origin: 0 0; } .tp-tag { margin-left: -40px; }
+  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo, .sx-line__art.is-photo { background: #15181a; }
+  @media (max-width: 860px) { .tp { --h: 400 13.2vw/.95 'Bodoni Moda', serif; } .tp .c3 { justify-items: start; text-align: left; } .tp-tag { font-size: 13px; white-space: normal; max-width: 86px; } .tp .g3-pin::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: linear-gradient(transparent, #050607d9 70%); pointer-events: none; } .tp .c2 h2 { font-size: 12vw; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
+<script src="app.js"></script>
 <script src="../../catalogs.js"></script>
 <script src="../../shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'tempus'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Collection",
-   "#k-try"
-  ],
-  [
-   "Manufacture",
-   "#k-more"
-  ],
-  [
-   "Service",
-   "#k-end"
-  ]
- ],
- "cta": "Enquire",
- "try": "Turn off the lights",
- "badge": [
-  "Meridian",
-  "Automatic, 40 mm"
- ],
- "h1": "Time,|*kept by hand.*",
- "lede": "Mechanical watches assembled by one watchmaker from start to finish, then serviced for life.",
- "stats": [
-  [
-   "72 h",
-   "power reserve"
-  ],
-  [
-   "40 mm",
-   "steel case"
-  ],
-  [
-   "1",
-   "watchmaker per watch"
-  ]
- ],
- "manifesto": "A good watch outlives its owner. Ours are built slowly, tested for weeks and made to be passed on.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(48px, 7.4vw, 116px)",
-  "tr": ".01em",
-  "acont": "start"
- },
- "acfg": "#111",
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 100%"
-});
+mountShop(document.getElementById('app'), { id: 'tempus', name: 'TEMPUS', line: 'One watch, one pair of hands.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v4h-9v18h-4V9H5z" fill="currentColor"/></svg>',
+  v: { bg: '#050607', fg: '#eef1ef', ac: '#49d79a', mu: '#8d9692', df: "'Bodoni Moda', serif" } }, { cta: 'Shop watches', brand: 'TEMPUS' });
 </script>
 </body>
 </html>
