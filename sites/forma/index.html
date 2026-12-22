@@ -2,81 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FORMA concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORMA furniture</title>
+<meta name="description" content="FORMA is a concept furniture studio by OVLU web studio. Walk through a real 3D room, turn every piece all the way round and see it crated for you.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #d9d2c5; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #d9d0c1; --ui: 'Figtree', system-ui, sans-serif; --rad: 6px; --card: 6px; } body { font-family: var(--ui); }
+  .fo, .sx-page, .w-home { --h1: 400 clamp(46px, 7.4vw, 124px)/.98 'Young Serif', Georgia, serif; --hls: -.035em; }
+  .fo { --h: 400 clamp(46px, 8vw, 138px)/.96 'Young Serif', serif; --logo: 400 23px/1 'Young Serif', serif; --acfg: #fff; }
+  .fo .c0 { bottom: 50%; transform: translateY(46%); display: grid; gap: 28px; } .fo .c0 h1 { max-width: 5.2em; } .fo-side { display: grid; gap: 22px; justify-items: start; }
+  .fo .c1 { display: grid; gap: 22px; } .fo .c1 h2 { max-width: 5.6em; } .fo .c2 { top: 15vh; bottom: auto; text-align: center; } .fo .c2 h2 { font-size: clamp(40px, 5.4vw, 92px); }
+  .fo .c3 { display: grid; gap: 18px; color: #fbe9d2; } .fo .c3 h2 { max-width: 5em; } .fo .c4 { top: 14vh; bottom: auto; display: grid; gap: 26px; justify-items: center; text-align: center; } .fo .c4 h2 { font-size: clamp(38px, 5vw, 84px); max-width: 11em; }
+  .fo.eve .kh__top { color: #fbe9d2; } .fo .kh__top { transition: color .5s; } .fo.eve .kh__cta { background: #fbe9d2; color: #22160c; }
+  .fx-pin { position: absolute; left: 0; top: 0; z-index: 3; margin: -12px 0 0 -26px; padding: 5px 9px; background: #22201c; color: #fff; font: 600 13px/1 var(--ui); border-radius: 4px; }
+  .fx-tag i { background: #b4551f; box-shadow: 0 0 0 5px #b4551f33; } .w-hall__t p { color: #4c4438; }
+  .w-grid { grid-template-columns: repeat(6, 1fr); gap: 60px 3vw; } .w-grid .w-card { grid-column: span 2; } .w-grid .w-card:nth-child(5n+1) { grid-column: span 4; } .w-grid .w-card:nth-child(5n+1) .w-spin { width: 62%; margin: auto; } .w-grid--home { grid-template-columns: repeat(4, 1fr); } .w-grid--home .w-card:nth-child(n) { grid-column: auto; } .w-grid--home .w-card:nth-child(n) .w-spin { width: 100%; }
+  .sx-page select, .sx-page input, .sx-page textarea, .sx-opts button { border-radius: 6px !important; }
+  .w-tool { display: grid; gap: 22px; } .fo-range { display: grid; gap: 14px; } .fo-range output { font: 400 clamp(44px, 6vw, 92px)/1 'Young Serif', serif; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .fo-wall { display: flex; align-items: flex-end; justify-content: center; gap: 2.4%; min-height: 220px; border-bottom: 10px solid #a87a48; background: linear-gradient(#e6dccb, #ddd1bd); padding: 30px 2% 0; } .fo-wall a { display: block; position: relative; transition: width .5s; } .fo-wall img { width: 128%; margin: 0 -14% -13%; display: block; } .fo-wall span { position: absolute; left: 0; right: 0; bottom: -44px; text-align: center; font-size: 12px; } .fo-left { margin-top: 20px !important; font-size: 16px !important; }
+  .fo-size { display: flex; gap: 24px; font-size: 15px; } .fo-size input { width: 84px; font: 600 16px/1 var(--ui); padding: 10px; border: 1px solid #0003; background: #fff8; }
+  .fo-floor { position: relative; width: 100%; max-height: 70vh; background: repeating-linear-gradient(0deg, #b98d5c 0 30px, #b28553 30px 60px); box-shadow: inset 0 0 0 8px #f3ecdf, 0 18px 40px #0003; touch-action: none; overflow: hidden; } .fo-floor button { position: absolute; background: #e7dcc8; box-shadow: 0 5px 12px #0005; border-radius: 5px; padding: 0 !important; cursor: grab !important; transition: box-shadow .2s, transform .2s; font-size: 11px !important; overflow: hidden; touch-action: none; } .fo-floor .up { box-shadow: 0 18px 30px #0006; transform: scale(1.03); z-index: 3; } .k-lounge { background: #c0562a !important; color: #fff !important; } .k-sideboard, .k-long-table { background: #6d4527 !important; color: #fff !important; } .k-floor-lamp, .k-side-table { border-radius: 50% !important; }
+  .fo-add { display: flex; flex-wrap: wrap; gap: 8px; } .fo-add button { min-height: 44px; padding: 0 16px; border: 1px solid #0003; border-radius: 6px; font-size: 14px; } .fo-add button[aria-pressed="true"] { background: #22201c; color: #fff; }
+  @media (max-width: 900px) { .fo { --h: 400 14.5vw/.96 'Young Serif', serif; } .fo .c0 { bottom: 26px; transform: none; gap: 14px; } .fo .c1 h2, .fo .c3 h2 { font-size: 11.6vw; } .fo .c2, .fo .c4 { top: 90px; } .fo .c4 h2 { font-size: 10.4vw; } .w-grid { grid-template-columns: 1fr 1fr !important; } .w-grid .w-card:nth-child(n) { grid-column: auto; } .w-grid:not(.w-grid--home) .w-card:nth-child(5n+1) { grid-column: span 2; } .w-grid--home .w-card:nth-child(n) { grid-column: auto !important; } .w-info { padding-top: 26px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'forma'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Sofas",
-   "#k-try"
-  ],
-  [
-   "Tables",
-   "#k-more"
-  ],
-  [
-   "Lighting",
-   "#k-end"
-  ]
- ],
- "cta": "Visit the showroom",
- "try": "Move the lamp",
- "badge": [
-  "Showroom",
-  "Saturday to Thursday"
- ],
- "h1": "Made in oak.|*Made to stay.*",
- "lede": "Solid oak furniture made in Amman, with a ten year frame warranty. Sit on it in the showroom before you decide.",
- "stats": [
-  [
-   "10 years",
-   "frame warranty"
-  ],
-  [
-   "Solid",
-   "oak, no veneer"
-  ],
-  [
-   "6 weeks",
-   "made to order"
-  ]
- ],
- "manifesto": "We build sofas and tables the slow way, in solid oak with joints you can see. They are made to move house with you, not to be thrown away.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(48px, 7.6vw, 120px)",
-  "scrim": "linear-gradient(90deg, rgb(244 242 238 / .92) 0%, rgb(244 242 238 / .7) 38%, rgb(244 242 238 / 0) 62%)",
-  "acont": "start",
-  "align": "start",
-  "talign": "left"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 50%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'forma', name: 'FORMA', line: 'Ten pieces of furniture, made right, in Sahab.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M8 6h14v36H8zM26 26a16 16 0 0 1 16 16H26z"/></svg>',
+  v: { bg: '#d9d0c1', fg: '#22201c', ac: '#b4551f', mu: '#6f6656', df: "'Young Serif', Georgia, serif" } }, { cta: 'Shop furniture', brand: 'FORMA' });
 </script>
 </body>
 </html>
