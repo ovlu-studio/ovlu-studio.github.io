@@ -2,83 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STRIDE concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>STRIDE runners</title>
+<meta name="description" content="STRIDE is a concept sneaker shop by OVLU web studio. Run down a real-time 3D track, turn every pair, dye your own and watch the box fold itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #f4f4f1; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #cfd6e2; --ui: 'Instrument Sans', system-ui, sans-serif; --rad: 99px; --card: 28px; } body { font-family: var(--ui); }
+  .st, .sx-page, .w-home { --h1: 900 clamp(38px, 6.4vw, 112px)/1 Unbounded, sans-serif; --hls: -.055em; } .w-home h2, .sx-page h2 { letter-spacing: -.05em; }
+  .st { --h: 900 clamp(44px, 8.2vw, 148px)/.96 Unbounded, sans-serif; --hls: -.06em; --logo: 900 22px/1 Unbounded, sans-serif; --acfg: #fff; } .st .g3-ch { color: #fff; text-shadow: 0 2px 40px #1a1066aa; }
+  .st .c0 { top: 14vh; bottom: 40px; display: flex; flex-direction: column; justify-content: space-between; } .st .c0 h1 { max-width: 8em; } .st-side { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; } .st-side p { max-width: 28ch; font-weight: 600; }
+  .st .c1 { display: grid; gap: 16px; } .st .c1 h2 { max-width: 6em; } .st .c2 { top: 13vh; bottom: auto; text-align: center; } .st .c3 { top: 14vh; bottom: auto; display: grid; justify-items: end; text-align: right; gap: 14px; }
+  .st .c4 { top: 12vh; bottom: 40px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; } .st .c4 h2 { font-size: clamp(70px, 15vw, 270px); } .st-bar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; text-shadow: none; } .st-sw { display: flex; gap: 10px; margin-right: 14px; } .st-sw button { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(90deg, var(--a) 62%, var(--b) 62%); cursor: pointer; transition: transform .35s cubic-bezier(.3, 1.8, .5, 1); } .st-sw button[aria-pressed="true"] { transform: scale(1.22); }
+  .st .kh__top { color: #fff; } .st .kh__cta { background: #fff !important; color: #14101f !important; border-radius: 99px; } .st .g3-b.alt { color: #fff; border-color: #fff; }
+  .fx-tag b { font: 700 15px/1 Unbounded; letter-spacing: -.04em; } .w-hall__t { color: #fff; text-shadow: 0 2px 40px #1a1066cc; top: 110px; bottom: auto; } .w-hall .w-hint { color: #fff; }
+  .sx-page:not(.solid):has(.w-hall) .sx-top { color: #fff; }
+  .w-grid { grid-template-columns: repeat(6, 1fr); gap: 18px; } .w-grid .w-card { grid-column: span 2; background: #fff; border-radius: 28px; padding: 14px 20px 24px; } .w-grid .w-card:nth-child(4n + 1) { grid-column: span 4; } .w-grid .w-card:nth-child(4n + 1) .w-spin { max-width: 560px; margin-inline: auto; } .w-card__t b { font: 700 20px/1.1 Unbounded !important; letter-spacing: -.04em; } .w-card em { background: var(--ac); color: #fff; padding: 6px 12px; border-radius: 99px; font-style: normal; }
+  .w-ring b { font: 700 18px/1.2 Unbounded; letter-spacing: -.04em; } .b-links > div a { border-radius: 28px; } .w-flip > span { border-radius: 28px; } .w-flip b, .b-steps b, .w-deck b, .b-links b { font-family: Unbounded !important; letter-spacing: -.045em; }
+  .w-tool { display: grid; gap: 20px; } .st-foot output { font: 900 clamp(90px, 13vw, 210px)/.9 Unbounded; letter-spacing: -.08em; display: block; color: var(--ac); } .st-foot span { color: var(--mu); } .ve-r { display: grid; gap: 4px; } .ve-r span { display: flex; justify-content: space-between; } input[type=range] { accent-color: #4326e6; min-height: 44px; width: 100%; }
+  .st-parts { display: flex; gap: 8px; flex-wrap: wrap; } .st-parts button { min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; border: 2px solid #0d0d0f1c; font: 600 15px/1 var(--ui); color: inherit; cursor: pointer; } .st-parts button[aria-pressed="true"] { background: #0d0d0f; color: #fff; } .st-dye { background: #fff; border-radius: 28px; } .st-dye canvas { width: 100%; height: auto; display: block; } .st-lab summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; } .st-lab[open] { background: #fff; border-radius: 22px; padding: 4px 18px 20px; } .st-lab > div { margin-bottom: 14px; }
+  @media (max-width: 900px) { .st { --h: 900 12.6vw/.98 Unbounded, sans-serif; } .st .c1 h2 { font-size: 11.6vw; } .st .c0 { top: 96px; bottom: 74px; } .st .c4 { top: 96px; bottom: 74px; } .st .c4 h2 { font-size: 19vw; } .st-sw { margin: 0; } .w-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .w-grid .w-card, .w-grid .w-card:nth-child(4n + 1) { grid-column: span 1; border-radius: 22px; padding: 8px 12px 18px; } .w-grid .w-card:nth-child(5n + 1) { grid-column: span 2; } .w-card__t b { font-size: 16px !important; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'stride'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Runner 01",
-   "#k-try"
-  ],
-  [
-   "Customs",
-   "#k-more"
-  ],
-  [
-   "Stores",
-   "#k-end"
-  ]
- ],
- "cta": "Design your pair",
- "try": "Colour the shoe",
- "badge": [
-  "Runner 01",
-  "Made to order"
- ],
- "h1": "MAKE|*IT YOURS.*",
- "lede": "Colour every part of the Runner 01 and get a pair nobody else has. Made to order in ten days.",
- "stats": [
-  [
-   "10 days",
-   "made to order"
-  ],
-  [
-   "1 of 1",
-   "numbered pair"
-  ],
-  [
-   "Free",
-   "returns on fit"
-  ]
- ],
- "manifesto": "Nobody should own your shoes but you. Pick the colours, we stitch them, number them and ship them to your door.",
- "vars": {
-  "tt": "uppercase",
-  "emst": "normal",
-  "emo": "1",
-  "emc": "var(--ac)",
-  "dw": "800",
-  "h1": "clamp(54px, 8.6vw, 138px)",
-  "lh": ".9",
-  "tr": "-.03em",
-  "acont": "start"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 70%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'stride', name: 'STRIDE', line: 'One runner, nine colours, or yours.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M14 8h28l-6 10H8zM10 20h28l-6 10H4zM18 32h16l-5 8H13z"/></svg>',
+  v: { bg: '#eeeef0', fg: '#0d0d0f', ac: '#4326e6', mu: '#62636c', df: 'Unbounded, sans-serif' } }, { cta: 'Shop the nine', brand: 'STRIDE' });
 </script>
 </body>
 </html>
