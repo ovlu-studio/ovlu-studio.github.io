@@ -2,77 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KLIP & CO. concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KLIP barber shop</title>
+<meta name="description" content="KLIP is a concept barber shop by OVLU web studio. Spin the old chair, cut the page in half and disappear under the cape.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #f3ede2; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #f3ede2; --ui: 'Figtree', system-ui, sans-serif; --rad: 6px; --card: 6px; } body { font-family: var(--ui); }
+  .kl, .sx-page, .w-home { --h1: 400 clamp(44px, 7.4vw, 128px)/.95 'Alfa Slab One', Rockwell, serif; --hls: -.02em; }
+  .kl { --h: 400 clamp(44px, 7.6vw, 130px)/.95 'Alfa Slab One', Rockwell, serif; --logo: 400 24px/1 'Alfa Slab One', serif; --acfg: #fff; }
+  .kl .c0 { bottom: 50%; transform: translateY(50%); display: grid; gap: 24px; } .kl .c0 h1 { font-size: 2.1em; font-size: clamp(110px, 20vw, 340px); line-height: .8; margin-left: -.04em; } .kl-side { max-width: 30ch; display: grid; gap: 20px; justify-items: start; }
+  .kl .c1 { left: auto; right: 3vw; bottom: 50%; transform: translateY(50%); display: grid; gap: 18px; } .kl .c1 h2 { max-width: 6em; } .kl .c1 p, .kl .c2 p { max-width: 30ch; } .kl .c2 { bottom: 50%; transform: translateY(50%); display: grid; gap: 18px; } .kl .c2 h2 { max-width: 3.4em; }
+  .kl .c3 { bottom: 50%; transform: translateY(50%); display: block; left: 3vw; } .kl .c3 h2 { max-width: 3.6em; } .kl .c4 { display: grid; gap: 22px; }
+  .fx-tag i { background: #c8102e; box-shadow: 0 0 0 5px #c8102e33; }
+  .w-home > .w-b:nth-child(4n+2) { position: relative; } .w-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } .w-grid .w-card { border: 3px solid #14213d; border-radius: 6px; padding: 18px; background: #fbf7ef; transition: transform .35s, box-shadow .35s; } .w-grid .w-card:hover { transform: translate(-5px, -5px); box-shadow: 8px 8px 0 #c8102e; } .w-grid .w-card:first-child { grid-column: span 2; }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .kl-q { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .kl-q > div { background: #14213d; color: #f3ede2; border-radius: 6px; padding: 18px; min-height: 240px; } .kl-q b { font: 400 28px/1 'Alfa Slab One', serif; } .kl-q ul { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; } .kl-q li { padding: 12px 14px; background: #ffffff14; border-radius: 4px; display: flex; justify-content: space-between; gap: 10px; min-height: calc(34px + var(--m) * .9px); } .kl-q li i { font-style: normal; opacity: .75; font-size: 14px; } .kl-q .me { background: #c8102e; animation: klin .5s cubic-bezier(.2,.9,.3,1.2); } @keyframes klin { from { transform: translateY(40px); opacity: 0; } }
+  .kl-qa { display: flex; gap: 12px; flex-wrap: wrap; } .kl-qa select { min-height: 48px; padding: 0 16px; border: 2px solid currentColor; border-radius: 6px; background: none; font: inherit; color: inherit; } .kl-q ~ p { font-size: 20px; font-weight: 600; min-height: 1.4em; }
+  .kl-fd { display: grid; grid-template-columns: 1.3fr 1fr; gap: 4vw; align-items: center; } .kl-fd svg { width: 100%; border-radius: 6px; } .kl-fd output { font: 400 clamp(60px, 10vw, 160px)/.9 'Alfa Slab One', serif; color: var(--ac); display: block; } .kl-fd ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; } .kl-fd svg stop { transition: none; }
+  @media (max-width: 900px) { .kl .c1 { --shade: 72%; } .kl .c4 { --shade: 94%; } .kl .c1 h2 { font-size: 10.5vw; max-width: 8em; } .kl { --h: 400 13vw/.96 'Alfa Slab One', serif; } .kl .g3-ch.c0, .kl .g3-ch.c1, .kl .g3-ch.c2, .kl .g3-ch.c3 { bottom: 26px; transform: none; gap: 12px; left: 20px; right: 20px; } .kl .g3-ch.c0 h1 { font-size: 36vw; } .kl .c3 h2 { font-size: 17vw; } .w-grid { grid-template-columns: 1fr 1fr !important; gap: 12px; } .w-grid .w-card { padding: 10px; border-width: 2px; } .kl-q, .kl-fd { grid-template-columns: 1fr; } .kl-q > div { min-height: 0; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'klip'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Services",
-   "#k-try"
-  ],
-  [
-   "Barbers",
-   "#k-more"
-  ],
-  [
-   "Shop",
-   "#k-end"
-  ]
- ],
- "cta": "Book a chair",
- "try": "Build your visit",
- "badge": [
-  "Walk-ins welcome",
-  "Rainbow Street"
- ],
- "h1": "Sharp cuts.|*Easy chairs.*",
- "lede": "A barbershop on Rainbow Street since 2019. Cuts, fades and hot towel shaves, with coffee while you wait.",
- "stats": [
-  [
-   "2019",
-   "on Rainbow Street"
-  ],
-  [
-   "20 min",
-   "next free chair"
-  ],
-  [
-   "4",
-   "barbers"
-  ]
- ],
- "manifesto": "A good cut takes time, not talk. Sit down, tell us once, and walk out looking like yourself on a good day.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "hbg": "#f3ede2",
-  "hfg": "#14213d",
-  "h1": "clamp(52px, 8.6vw, 140px)",
-  "lh": ".92"
- }
-});
+mountWorldShop(document.getElementById('app'), { id: 'klip', name: 'KLIP', line: 'One old chair, three barbers and a loud radio.', logo: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="37" r="6.5"/><circle cx="35" cy="37" r="6.5"/><path d="M16.500 31.500L33 5M31.500 31.500L15 5"/></svg>',
+  v: { bg: '#f3ede2', fg: '#14213d', ac: '#c8102e', mu: '#5f6679', df: "'Alfa Slab One', Rockwell, serif" } }, { cta: 'Into the shop', brand: 'KLIP' });
 </script>
 </body>
 </html>
