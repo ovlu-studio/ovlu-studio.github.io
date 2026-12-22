@@ -2,79 +2,40 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUMEN concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMEN photographs</title>
+<meta name="description" content="LUMEN is a concept photography studio and gallery by OVLU web studio. Go in through the lens, walk the wall and watch your print come up in the darkroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #0c0c0d; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #111112; --ui: 'Archivo', system-ui, sans-serif; --rad: 0px; --card: 0px; } body { font-family: var(--ui); } .lu-fl { position: fixed; inset: 0; z-index: 90; background: #f4f8ff; opacity: 0; pointer-events: none; }
+  .lu, .sx-page, .w-home { --h1: 700 clamp(44px, 7.6vw, 132px)/.96 'Syne', system-ui, sans-serif; --hls: -.04em; }
+  .lu { --h: 700 clamp(44px, 7.6vw, 132px)/.96 'Syne', sans-serif; --logo: 700 24px/1 'Syne', sans-serif; --acfg: #111; }
+  .lu .c0 { bottom: 6vh; display: grid; gap: 26px; } .lu .c0 h1 { max-width: 4em; } .lu-side { max-width: 34ch; display: grid; gap: 20px; justify-items: start; } .lu .c1, .lu .c2 { bottom: 50%; transform: translateY(50%); display: grid; gap: 20px; } .lu .c1 h2, .lu .c2 h2 { max-width: 5em; } .lu .c1 p, .lu .c2 p { max-width: 30ch; }
+  .lu .c3 { bottom: 50%; transform: translateY(50%); left: 0; right: 0; max-width: none; text-align: center; } .lu .c3 h2 { max-width: 8em; margin: auto; text-shadow: 0 2px 40px #000c; } .lu .c4 { display: grid; gap: 24px; } .lu .c4 h2 { max-width: 7em; }
+  .fx-tag i { background: #f2f0ec; box-shadow: 0 0 0 5px #ffffff2e; } .fx-tag b { font-weight: 500; }
+  .w-grid { grid-template-columns: repeat(12, 1fr); gap: 7vw 3vw; } .w-grid .w-card { grid-column: span 5; } .w-grid .w-card:nth-child(4n+2) { grid-column: 8 / span 5; margin-top: 12vw; } .w-grid .w-card:nth-child(4n+3) { grid-column: 2 / span 4; } .w-grid .w-card:nth-child(4n) { grid-column: 7 / span 6; margin-top: 6vw; }
+  .w-tool { display: grid; gap: 24px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; } .lu-ch { display: flex; flex-wrap: wrap; gap: 6px; } .lu-ch button, .lu-dev button { min-height: 44px; padding: 0 18px; border: 1px solid #ffffff3a; font-size: 14px; } .lu-ch [aria-pressed="true"] { background: var(--ac); color: #111; }
+  .lu-ap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; align-items: center; } .lu-ap .v { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; } .lu-ap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; } .lu-ap .b { -webkit-mask: linear-gradient(#000 38%, #0000 66%); mask: linear-gradient(#000 38%, #0000 66%); transform: scale(1.03); transition: filter .5s; } .lu-ap polygon, .lu-ap line { transition: .3s; } .lu-r output { font: 700 clamp(40px, 6vw, 84px)/1 'Syne', sans-serif; display: block; }
+  .lu-pl { display: grid; grid-template-columns: 1fr 1fr auto; gap: 26px; align-items: end; } .lu-pl label { display: grid; gap: 8px; } .lu-pl output { font: 700 44px/1 'Syne', sans-serif; } .lu-pl .c { display: flex; align-items: center; min-height: 44px; } .lu-pl [type=checkbox] { width: 22px; height: 22px; accent-color: var(--ac); } .lu-tot { display: grid; grid-template-columns: 1fr 1fr 1.6fr; border-top: 1px solid #ffffff55; } .lu-tot div { padding: 20px 0; } .lu-tot small { display: block; font-size: 15px; margin-bottom: 10px; color: var(--mu); } .lu-tot b { font: 700 clamp(28px, 5vw, 78px)/1 'Syne', sans-serif; }
+  .lu-hang { position: relative; aspect-ratio: 16 / 9.4; background: linear-gradient(#0000 80%, #0003 80.2%, #0000 81%), linear-gradient(#cfcac0 80.4%, #8a6d4d 80.5%, #6f5539); overflow: hidden; touch-action: pan-y; } .lu-hang::before { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, #fff6 0, #0000 45%, #0003); } .lu-hang svg { position: absolute; left: 0; width: 100%; bottom: 9%; filter: drop-shadow(0 14px 10px #0006); } .lu-hang .f { position: absolute; transform: translate(-50%, -50%); padding: 1.1%; background: #f3f0e8; border: .32vw solid #1a1816; box-shadow: .5vw 1vw 2vw #0007; cursor: grab; touch-action: none; transition: width .4s; } .lu-hang img { width: 100%; }
+  .lu-dev { display: grid; gap: 16px; justify-items: center; text-align: center; } .lu-dev .t { width: min(100%, 420px); aspect-ratio: 4 / 5; padding: 26px; background: #2a0504; box-shadow: inset 0 0 60px #000c, 0 0 0 8px #3a0906; position: relative; transition: background .8s; } .lu-dev .t::after { content: ''; position: absolute; inset: 0; background: #ff1a0a; mix-blend-mode: multiply; transition: opacity .8s; } .lu-dev .t.lit { background: #d9d6cf; } .lu-dev .t.lit::after { opacity: 0; } .lu-dev img { width: 100%; height: 100%; object-fit: cover; background: #eee; transition: filter .3s; } .lu-dev .t { isolation: isolate; } .lu-dev .t::before { content: ''; position: absolute; inset: 26px; background: #f3f1ec; z-index: -1; } .lu-dev button { touch-action: none; user-select: none; -webkit-user-select: none; background: var(--ac); color: #111; font-weight: 600; } .lu-dev p { font-size: 18px; }
+  @media (max-width: 900px) { .lu { --h: 700 13.4vw/.98 'Syne', sans-serif; } .lu .g3-ch.c0, .lu .g3-ch.c1, .lu .g3-ch.c2 { bottom: 26px; transform: none; gap: 14px; } .lu .g3-ch.c3 { bottom: 50% !important; transform: translateY(50%) !important; padding: 0 20px; } .w-grid { grid-template-columns: 1fr 1fr !important; gap: 26px 14px !important; } .w-grid .w-card, .w-grid .w-card:nth-child(n) { grid-column: auto; margin-top: 0; } .w-grid .w-card:nth-child(3n+1) { grid-column: 1 / -1; } .lu-ap { grid-template-columns: 1fr; } .lu-ap svg { width: 56%; margin: auto; } .lu-pl { grid-template-columns: 1fr; } .lu-hang { aspect-ratio: 1.15; } .lu-hang svg { width: 130%; left: -15%; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'lumen'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Work",
-   "#k-try"
-  ],
-  [
-   "Weddings",
-   "#k-more"
-  ],
-  [
-   "About",
-   "#k-end"
-  ]
- ],
- "cta": "Book a shoot",
- "try": "Turn the lens",
- "badge": [
-  "Booking 2027",
-  "Ten dates left"
- ],
- "h1": "Quiet light.|*Real moments.*",
- "lede": "Portrait and wedding photography by Layla Haddad. Natural light, no stiff poses, and photos you will want on the wall.",
- "stats": [
-  [
-   "10",
-   "2027 dates left"
-  ],
-  [
-   "6 weeks",
-   "to your gallery"
-  ],
-  [
-   "Amman",
-   "and anywhere"
-  ]
- ],
- "manifesto": "I do not ask you to smile. I wait for the moment you forget the camera is there, and I make sure the light is ready when it comes.",
- "vars": {
-  "ac": "#0c0c0d",
-  "h1": "clamp(48px, 7.2vw, 112px)",
-  "tr": "-.04em",
-  "acont": "start"
- },
- "acfg": "#ffffff",
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 60%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'lumen', name: 'LUMEN', line: 'Five photographs, one old camera and a very long wall.', logo: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 5l9 25M41 17l-25 9M36 38L18 18M9 36l18-20M6 20l26 6"/></svg>',
+  v: { bg: '#111112', fg: '#f2f0ec', ac: '#f2f0ec', mu: '#a3a09a', df: "'Syne', system-ui, sans-serif" } }, { cta: 'Enter the gallery', brand: 'LUMEN' });
 </script>
 </body>
 </html>
