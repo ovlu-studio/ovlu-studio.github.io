@@ -3,34 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AURA perfume house</title>
-<meta name="description" content="AURA is a concept perfume house by OVLU web studio. A giant flower opens in real-time 3D with the bottle inside, and every scent brings its own weather.">
+<title>AURA perfume</title>
+<meta name="description" content="AURA is a concept perfume studio by OVLU web studio. A rose you open by scrolling, a floor of petals, and scents made from real things.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
 <link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  :root { --page: #ffd6cc; --ui: 'Outfit', system-ui, sans-serif; } body { font-family: var(--ui); }
-  .au { --h: 400 clamp(44px, 7.8vw, 138px)/.98 'Gloock', serif; --hls: -.035em; --logo: 400 25px/1 'Gloock', serif; --giant: 400 clamp(90px, 27vw, 430px)/.8 'Gloock', serif; --acfg: #fff; } .au .g3-ch p { font-size: 19px; }
-  .au .c0, .au .c1, .au .c2, .au .c3 { text-align: center; } .au .c0 p { margin: 18px auto 0; } .au .c2 h2 { font-size: clamp(34px, 4.6vw, 80px); } .au .c3 { bottom: 0; top: 0; display: grid; align-content: center; } .au .c3 h2 { font-size: clamp(64px, 14.5vw, 270px); color: #fff; text-shadow: 0 6px 60px #7a122c66; }
-  .au .c4 { display: grid; gap: 16px; justify-items: start; } .au .c4 h2 { font-size: clamp(60px, 9vw, 160px); } .au .c4 p { max-width: 26ch; }
-  .au-pick { display: flex; flex-wrap: wrap; gap: 8px; max-width: 460px; } .au-pick button { display: inline-flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 17px 0 8px; border: 0; border-radius: 99px; background: #ffffff8c; color: #3a1018; font: 500 15px/1 var(--ui); cursor: pointer; transition: background .25s; } .au-pick button[aria-pressed="true"] { background: #3a1018; color: #fff; } .au-pick i { width: 30px; height: 30px; border-radius: 50% 50% 50% 8px; background: linear-gradient(45deg, var(--c), var(--d)); }
-  .au-tag { font: 500 17px/1 var(--ui); color: #3a1018; } .au-tag { translate: -50% 0; }
-  .au.flat .g3-ch, .au.flat .kh__top { color: #fff4ec; text-shadow: 0 1px 26px #2a0906; } .au.flat .g3-b.alt { color: #fff4ec !important; }
-  @media (max-width: 860px) { .au { --h: 400 13vw/1 'Gloock', serif; } .au .c3 h2 { font-size: 21vw; } .au .c2 h2 { font-size: 10vw; } .au .c4 h2 { font-size: 19vw; } .au .g3-ch p { font-size: 17px; } .au-pick button { padding: 0 13px 0 7px; min-height: 44px; font-size: 14px; } .au-pick i { width: 26px; height: 26px; } .au-tag { font-size: 14px; } }
+  :root { --page: #f6d9d1; --ui: 'Hanken Grotesk', system-ui, sans-serif; --rad: 99px; --card: 0px; } body { font-family: var(--ui); }
+  .au, .sx-page, .w-home { --h1: 400 clamp(48px, 8.4vw, 150px)/.96 Gloock, serif; --hls: -.025em; }
+  .au { --h: 400 clamp(46px, 7vw, 126px)/.98 Gloock, serif; --hls: -.025em; --logo: 400 26px/1 Gloock, serif; --acfg: #fff4ef; }
+  .au .c0 { bottom: 50%; transform: translateY(50%); display: grid; gap: 24px; } .au .c0 h1 { max-width: 4.6em; } .au-mid { max-width: 26ch; }
+  .au .c1 { display: grid; gap: 18px; } .au .c1 h2 { max-width: 4em; } .au .c1 p { max-width: 30ch; }
+  .au .c2 { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; } .au .c2 h2 { font-size: clamp(40px, 5.4vw, 92px); } .au .c2 p { max-width: 36ch; }
+  .au .c3 { text-align: center; } .au .c3 h2 { font-size: clamp(64px, 13vw, 240px); }
+  .au .c4 { display: grid; gap: 20px; justify-items: start; } .au .c5 { display: grid; gap: 22px; } .au .c5 h2 { max-width: 5em; }
+  .au-pick { display: flex; flex-wrap: wrap; gap: 8px; max-width: 520px; } .au-pick button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 8px; border: 0; border-radius: 99px; background: #fff6f1b8; color: #3b0c1a; font: 500 16px/1 var(--ui); cursor: pointer; transition: background .25s, color .25s; } .au-pick button[aria-pressed="true"] { background: #3b0c1a; color: #fff4ef; } .au-pick i { width: 30px; height: 30px; border-radius: 50% 50% 50% 8%; background: linear-gradient(215deg, var(--c), var(--d)); }
+  .au-tag { color: #3b0c1a; font: 400 20px/1 Gloock, serif; }
+  .fx-tag { font-family: var(--ui); } .fx-tag i { background: #b80d3c; box-shadow: 0 0 0 5px #b80d3c2e; border-radius: 50%; }
+  .w-grid { grid-template-columns: repeat(12, 1fr) !important; gap: 64px 28px !important; } .w-card { grid-column: span 4; } .w-card:nth-child(3n + 2) { margin-top: 90px; } .w-card a > :first-child { border-radius: 999px 999px 0 0; overflow: hidden; }
+  .w-tool { display: grid; gap: 26px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .au-q { display: grid; gap: 22px; justify-items: start; } .au-q h3 { margin: 0; font: 400 clamp(40px, 6.4vw, 110px)/1 Gloock, serif; letter-spacing: -.025em; outline: none; } .au-qn { margin: 0; color: var(--ac); font-weight: 600; } .au-q p { margin: 0; font-size: 20px; } .au-q > div { display: flex; flex-wrap: wrap; gap: 10px; } .au-q button, .au-q a { min-height: 58px; display: inline-flex; align-items: center; padding: 0 28px; border: 0; border-radius: 99px; background: #fff6f1; color: #3b0c1a; font: 500 19px/1 var(--ui); cursor: pointer; text-decoration: none; transition: background .25s, color .25s, transform .25s; } .au-q button:hover { background: #b80d3c; color: #fff4ef; transform: translateY(-3px); } .au-q a { background: #b80d3c; color: #fff4ef; }
+  .au-c { display: grid; gap: 24px; } .au-bar { position: relative; height: clamp(90px, 13vw, 190px); border-bottom: 2px solid #3b0c1a; } .au-bar i { position: absolute; bottom: 0; transition: left .5s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); border-radius: 99px 99px 0 0; } .au-bar i:nth-child(1) { height: 100%; background: #f0a23c; } .au-bar i:nth-child(2) { height: 74%; background: #e25478; } .au-bar i:nth-child(3) { height: 42%; background: #8d0a2c; } .au-ct { margin: 0; font: 400 clamp(30px, 4.4vw, 74px)/1.05 Gloock, serif; letter-spacing: -.02em; } .au-cs { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5vw; align-items: end; } .au-cs label b { float: right; color: var(--ac); } .au-cs div { display: flex; flex-wrap: wrap; gap: 8px; } .au-cs button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 99px; background: #fff6f1; color: #3b0c1a; font: 500 17px/1 var(--ui); cursor: pointer; } .au-cs button[aria-pressed="true"] { background: #3b0c1a; color: #fff4ef; }
+  .au-l { display: grid; grid-template-columns: 1.3fr 1fr; gap: 5vw; align-items: center; } .au-l svg { width: 100%; } .au-l circle { transition: r .5s cubic-bezier(.2,.8,.2,1), cx .5s cubic-bezier(.2,.8,.2,1), fill .4s; } .au-l > div { display: grid; gap: 20px; } .au-l label { display: grid; gap: 6px; } .au-l select { min-height: 52px; border: 0; border-bottom: 2px solid var(--ac); background: none; color: inherit; font: 400 30px/1.1 Gloock, serif; border-radius: 0; padding: 4px 0; } .au-l p { margin: 0; font: 400 clamp(24px, 2.6vw, 40px)/1.15 Gloock, serif; }
+  @media (max-width: 900px) { .au { --h: 400 13.6vw/.98 Gloock, serif; } .au .g3-ch.c0 { bottom: 26px; transform: none; gap: 14px; } .au .c2 h2 { font-size: 12vw; } .au .c3 h2 { font-size: 21vw; } .au-tag { font-size: 17px; } .w-grid { gap: 36px 14px !important; } .w-card { grid-column: span 6 !important; margin-top: 0 !important; } .w-card:nth-child(2n) { margin-top: 44px !important; } .au-cs, .au-l { grid-template-columns: 1fr; } .au-q button, .au-q a { min-height: 52px; padding: 0 22px; font-size: 17px; } .au-pick button { min-height: 44px; font-size: 15px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="app.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-SHOPS.aura.tone = 'light';
-mountShop(document.getElementById('app'), { id: 'aura', name: 'AURA', line: 'Perfume, slowly.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 C20 9 20 14 16 18 C12 14 12 9 16 3 Z M4 12 C11 12 15 15 16 20 C10 21 5 18 4 12 Z M28 12 C27 18 22 21 16 20 C17 15 21 12 28 12 Z M16 20 L16 29" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>',
-  v: { bg: '#fbeae3', fg: '#3a1018', ac: '#b80d3c', mu: '#80595c', df: "'Gloock', Georgia, serif" } }, { cta: 'Shop scents', brand: 'AURA' });
+mountWorldShop(document.getElementById('app'), { id: 'aura', name: 'AURA', line: 'Scent, made slowly.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 6 4 10 0 14-4-4-4-8 0-14zM3 13c7 0 11 3 13 9-7 1-12-2-13-9zM29 13c-7 0-11 3-13 9 7 1 12-2 13-9zM15 22h2v7h-2z" fill="currentColor"/></svg>',
+  v: { bg: '#f6d9d1', fg: '#3b0c1a', ac: '#b80d3c', mu: '#82505a', df: "Gloock, serif" } }, { cta: 'See the scents', brand: 'AURA' });
 </script>
 </body>
 </html>
