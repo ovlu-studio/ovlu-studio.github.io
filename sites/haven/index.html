@@ -2,90 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HAVEN concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAVEN homes</title>
+<meta name="description" content="HAVEN is a concept real estate developer by OVLU web studio. Turn real scale models of every home, look at them from above and open the front door.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #eceae4; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #dfe0d6; --ui: 'DM Sans', system-ui, sans-serif; --rad: 2px; --card: 2px; } body { font-family: var(--ui); }
+  .ha, .sx-page, .w-home { --h1: 400 clamp(46px, 7.4vw, 126px)/.96 'DM Serif Display', Georgia, serif; --hls: -.02em; }
+  .ha { --h: 400 clamp(46px, 7.6vw, 130px)/.95 'DM Serif Display', serif; --logo: 400 26px/1 'DM Serif Display', serif; --acfg: #fff; }
+  .ha .c0 { bottom: 50%; transform: translateY(48%); display: grid; gap: 28px; } .ha .c0 h1 { max-width: 5em; } .ha-side { display: grid; gap: 22px; justify-items: start; }
+  .ha .c1 { bottom: 50%; transform: translateY(50%); display: grid; gap: 22px; } .ha .c1 h2 { max-width: 4.4em; } .ha .c1 p { max-width: 26ch; } .ha .c2 { display: grid; gap: 14px; } .ha .c2 h2 { max-width: 5em; } .ha .c3 { top: 13vh; bottom: auto; text-align: center; } .ha .c4 { display: grid; gap: 26px; } .ha .c4 h2 { max-width: 6em; }
+  .ha .kh__top, .ha .c4 { transition: color .5s; } .ha.eve .kh__top, .ha.eve .kh__top a:not(.kh__cta), .ha.eve .kh__top button, .ha .c4 { color: #f4ead6; } .ha.eve .kh__cta { background: #f4ead6; color: #1d2a24; }
+  .fx-tag i { background: #2f6b52; box-shadow: 0 0 0 5px #2f6b5233; }
+  .w-grid { grid-template-columns: repeat(2, 1fr); gap: 1px; background: #1d2a2433; border: 1px solid #1d2a2433; } .w-grid .w-card { background: var(--bg); padding: 3vw; } .w-grid--home { grid-template-columns: repeat(3, 1fr); }
+  .sx-page select, .sx-page input, .sx-page textarea { border-radius: 2px !important; }
+  .w-tool { display: grid; gap: 24px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; } .ha-pick { display: flex; flex-wrap: wrap; gap: 8px; } .ha-pick button, .ha-map button { min-height: 44px; padding: 0 16px; border: 1px solid #1d2a2440; font-size: 14px; background: #ffffff66; } .ha-pick [aria-pressed="true"], .ha-map [aria-pressed="true"] { background: var(--ac); color: #fff; }
+  .ha-r { display: grid; gap: 10px; font-size: 15px; } .ha-r output { font: 400 clamp(44px, 6vw, 92px)/1 'DM Serif Display', serif; } .ha-sum { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--fg); } .ha-sum div { padding: 20px 0; } .ha-sum small { display: block; font-size: 15px; margin-bottom: 8px; } .ha-sum b { font: 400 clamp(28px, 4.6vw, 70px)/1 'DM Serif Display', serif; }
+  .ha-fit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; } .ha-fit a { display: grid; gap: 4px; transition: opacity .4s, filter .4s, transform .5s; transform-origin: 50% 100%; } .ha-fit img { width: 100%; } .ha-fit .no { opacity: .22; filter: grayscale(1); transform: scale(.9); } .ha-fit span { font-size: 14px; }
+  .ha-map { position: relative; aspect-ratio: 200 / 160; max-height: 74vh; margin: auto; width: 100%; max-width: 900px; } .ha-map svg { width: 100%; height: 100%; } .ha-map button { position: absolute; transform: translate(-50%, -50%); } .ha-min { font: 400 clamp(28px, 4vw, 56px)/1.1 'DM Serif Display', serif !important; text-align: center; max-width: none !important; }
+  @media (max-width: 900px) { .ha { --h: 400 14vw/.98 'DM Serif Display', serif; } .ha .g3-ch.c0, .ha .g3-ch.c1 { bottom: 26px; transform: none; gap: 14px; } .ha .c3 { top: 96px !important; bottom: auto !important; } .ha .c4 { gap: 14px; } .w-grid, .w-grid--home { grid-template-columns: 1fr !important; } .w-grid .w-card { padding: 22px; } .ha-fit { grid-template-columns: 1fr 1fr; } .ha-map { aspect-ratio: 1; } .ha-map button { padding: 0 9px; font-size: 12px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'haven'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Residences",
-   "#k-try"
-  ],
-  [
-   "Location",
-   "#k-more"
-  ],
-  [
-   "Payment plans",
-   "#k-end"
-  ]
- ],
- "cta": "Book a viewing",
- "try": "Walk the plan",
- "badge": [
-  "Abdoun Heights",
-  "42 residences"
- ],
- "h1": "A home with|*room to breathe.*",
- "lede": "Forty two residences above Abdoun, with private gardens, deep terraces and light in every room. Handover in 2028.",
- "stats": [
-  [
-   "42",
-   "residences"
-  ],
-  [
-   "2028",
-   "handover"
-  ],
-  [
-   "10 to 8",
-   "show flat, every day"
-  ]
- ],
- "manifesto": "We plan every apartment around the light first and the walls second. Walk through it before it is built, and walk in when it is ready.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(40px, 5.2vw, 84px)",
-  "acont": "start",
-  "align": "start",
-  "talign": "left",
-  "scrim": "none",
-  "mi": "14% 0 0 40%",
-  "hbg": "#ffffff",
-  "scrimm": "none",
-  "mim": "50% 0 0 0",
-  "mask": "linear-gradient(90deg, transparent 0%, #000 22%)",
-  "maskm": "linear-gradient(180deg, transparent 0%, #000 14%)",
-  "sj": "start",
-  "sg": "64px"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 100%",
- "posm": "38% 100%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'haven', name: 'HAVEN', line: 'Six homes on one hill, drawn by the people who build them.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M6 42V20L24 6l18 14v22H30V28H18v14z"/></svg>',
+  v: { bg: '#dfe0d6', fg: '#1d2a24', ac: '#2f6b52', mu: '#5e6a62', df: "'DM Serif Display', Georgia, serif" } }, { cta: 'See the homes', brand: 'HAVEN' });
 </script>
 </body>
 </html>

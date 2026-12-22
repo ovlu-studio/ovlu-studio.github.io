@@ -2,79 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SOLACE concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLACE hotel</title>
+<meta name="description" content="SOLACE is a concept boutique hotel by OVLU web studio. Open the curtains of a real 3D hotel, turn every room around and pack your stay.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #10182b; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #121a30; --ui: 'Karla', system-ui, sans-serif; --rad: 99px; --card: 200px 200px 6px 6px; } body { font-family: var(--ui); }
+  .so, .sx-page, .w-home { --h1: 400 clamp(46px, 7.2vw, 124px)/1 'Marcellus', Georgia, serif; --hls: -.025em; }
+  .so { --h: 400 clamp(46px, 7.8vw, 134px)/.98 'Marcellus', serif; --logo: 400 24px/1 'Marcellus', serif; --acfg: #1a1206; --shade: 62%; color: #fbf3e4; }
+  .so-side { display: grid; gap: 22px; justify-items: start; } .so .c0 { display: grid; gap: 26px; } .so .c0 h1 { max-width: 6em; text-shadow: 0 2px 50px #0a1022aa; } .so .c1 { text-align: center; top: 13vh; bottom: auto; } .so .c1 h2 { font-size: clamp(40px, 5vw, 86px); text-shadow: 0 2px 40px #0a1022; }
+  .so .c2, .so .c3 { display: grid; gap: 20px; } .so .c2 h2, .so .c3 h2 { max-width: 5em; text-shadow: 0 2px 40px #0a1022cc; } .so .g3-ch p { text-shadow: 0 1px 20px #0a1022; } .so .c4 { display: grid; gap: 26px; } .so .c4 h2 { max-width: 5.4em; }
+  .g3.so :is(.c0, .c2, .c3, .c4)::after { content: ''; position: absolute; z-index: -1; left: calc(var(--gut) * -1); bottom: -120px; width: min(1100px, 74vw); height: 110vh; background: linear-gradient(90deg, #0c1226e0, #0c122680 45%, transparent); opacity: 0; transition: opacity .7s; pointer-events: none; } .g3.so .g3-ch.on::after { opacity: 1; } @media (max-width: 860px) { .g3.so .g3-ch::after { display: none; } }
+  .fx-pin { position: absolute; left: 0; top: 0; z-index: 3; margin: -12px 0 0 -26px; padding: 5px 10px; background: #f2b26b; color: #1a1206; font: 600 13px/1 var(--ui); border-radius: 99px; }
+  .fx-tag i { background: #f2b26b; box-shadow: 0 0 0 5px #f2b26b33; } .w-hall__t { text-shadow: 0 2px 30px #0a1022; }
+  .w-grid { grid-template-columns: repeat(3, 1fr); gap: 70px 2.4vw; } .w-grid .w-card:nth-child(3n+2) { margin-top: 90px; } .w-grid .w-card .w-spin { background: linear-gradient(#22315a, #18223f); border-radius: 300px 300px 8px 8px; }
+  .sx-page select, .sx-page input, .sx-page textarea { border-radius: 12px !important; } .w-info { border-radius: 26px !important; }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .so-sky { position: relative; overflow: hidden; border-radius: 26px; height: min(62vh, 520px); background: #1b2747 url(img/valley.webp) center/cover; } .so-sky::after { content: ''; position: absolute; inset: 0; background: #0b1230; opacity: var(--n, 0); mix-blend-mode: multiply; transition: opacity .4s; } .so-sky output { position: absolute; z-index: 2; left: 28px; bottom: 22px; font: 400 clamp(56px, 9vw, 140px)/1 'Marcellus', serif; color: #fff; text-shadow: 0 2px 40px #0007; } .so-sky small { position: absolute; z-index: 2; left: 32px; top: 26px; font-size: 16px; color: #fff; }
+  .so-stay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; } .so-stay label { display: grid; gap: 8px; font-size: 14px; } .so-stay input, .so-stay select { min-height: 52px; padding: 0 14px; font: 500 16px/1 var(--ui); background: #ffffff10; color: inherit; border: 1px solid #ffffff2a; color-scheme: dark; } .so-stay option { color: #111; } .so-sum { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; border-top: 1px solid #ffffff26; padding-top: 22px; } .so-sum b { font: 400 clamp(34px, 5vw, 64px)/1 'Marcellus', serif; }
+  @media (max-width: 900px) { .so { --h: 400 13.6vw/1 'Marcellus', serif; } .so .g3-ch { bottom: 26px; } .so .c1 { top: 96px; bottom: auto !important; } .so .c1 h2 { font-size: 11vw; } .so .c0, .so .c2, .so .c3, .so .c4 { gap: 14px; } .w-grid { grid-template-columns: 1fr 1fr !important; gap: 40px 14px; } .w-grid .w-card:nth-child(3n+2) { margin-top: 0; } .w-grid .w-card:nth-child(even) { margin-top: 44px; } .so-stay { grid-template-columns: 1fr; } }
+  .g3.so .c1.g3-ch::before { background: radial-gradient(60% 60% at 50% 46%, #0c1226b3, transparent); }
+  .g3.so .kh__top::before { content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 170px; pointer-events: none; background: linear-gradient(#141c3ac4, #141c3a66 45%, #141c3a00); }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'solace'; }), {
- "tone": "dark",
- "nav": [
-  [
-   "Rooms",
-   "#k-try"
-  ],
-  [
-   "Dining",
-   "#k-more"
-  ],
-  [
-   "Spa",
-   "#k-end"
-  ]
- ],
- "cta": "Reserve",
- "try": "Change the sky",
- "badge": [
-  "Aqaba",
-  "24 rooms on the Red Sea"
- ],
- "h1": "Slow mornings.|*Warm evenings.*",
- "lede": "A boutique hotel forty steps from the Red Sea. Twenty four rooms, a quiet spa and breakfast until noon.",
- "stats": [
-  [
-   "24",
-   "rooms"
-  ],
-  [
-   "40",
-   "steps to the sea"
-  ],
-  [
-   "12:00",
-   "breakfast until"
-  ]
- ],
- "manifesto": "We kept the hotel small on purpose. Every guest gets a name, a quiet room and a table by the water, and nobody rushes your checkout.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "h1": "clamp(48px, 7.4vw, 116px)",
-  "scrim": "linear-gradient(180deg, rgb(8 10 20 / .55), rgb(8 10 20 / .2) 45%, rgb(8 10 20 / .65))"
- },
- "acfg": "#10182b",
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 50%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'solace', name: 'SOLACE', line: 'Six rooms and one long table above the valley.', logo: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M13 30a11 11 0 0 1 22 0zM24 11V6M11 17l-4-4M37 17l4-4M6 36h36M13 42h22"/></svg>',
+  v: { bg: '#121a30', fg: '#fbf3e4', ac: '#f2b26b', mu: '#a4aec6', df: "'Marcellus', Georgia, serif" } }, { cta: 'Choose a room', brand: 'SOLACE' });
 </script>
 </body>
 </html>
