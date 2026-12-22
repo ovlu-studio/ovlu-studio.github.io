@@ -4,67 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAQR watches</title>
-<meta name="description" content="SAQR is a concept watch store by OVLU web studio. A falcon made of sand flies over the desert, falls apart and becomes a watch, in real-time 3D.">
+<meta name="description" content="SAQR is a concept watch house by OVLU web studio. Fly behind a falcon over the dunes, throw sand at the glass, and take a watch home in its hood.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Naskh+Arabic:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
 <link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  :root { --page: #f0c98d; --ui: 'Manrope', system-ui, sans-serif; } body { font-family: var(--ui); }
-  .sq { --h: 400 clamp(44px, 7.4vw, 128px)/.95 'Marcellus', serif; --hls: -.045em; --logo: 400 24px/1 'Marcellus', serif; --giant: 400 clamp(90px, 26vw, 420px)/.8 'Marcellus', serif; --acfg: #fff; }
-  .sq .g3-pin { background: #f0c98d; } .sq .g3-ch { color: #2b1405; } .sq .g3-ch p { font-weight: 550; }
-  .sq .c0 { display: grid; gap: 26px; } .sq .c0 h1 { max-width: 4.2em; } .sq-side { display: grid; gap: 22px; justify-items: start; } .sq .c0 p { max-width: 27ch; }
-  .sq .c1 { text-align: center; color: #fff4df !important; } .sq .c1 h2 { font-size: clamp(38px, 6.4vw, 112px); }
-  .sq .c2 h2 { max-width: 6em; color: #fff0d6; } .sq .c3, .sq .c4 { display: grid; gap: 20px; color: #fff0d6 !important; } .sq .c3 h2, .sq .c4 h2 { max-width: 5em; }
-  .sq .c5 { display: grid; gap: 18px; justify-items: start; color: #fff0d6 !important; }
-  .sq-pick { display: flex; flex-wrap: wrap; gap: 8px; } .sq-pick button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px 0 9px; border: 0; border-radius: 99px; background: #2b1405a8; color: #fff0d6; font: 600 14px/1 var(--ui); cursor: pointer; } .sq-pick button[aria-pressed="true"] { background: #fff0d6; color: #2b1405; } .sq-pick i { width: 32px; height: 32px; border-radius: 50%; background: var(--c); border: 6px solid var(--d); }
-  .sq .c5 .g3-b:not(.alt) { background: #fff0d6; color: #2b1405 !important; }
-  .sq .kh__top { color: #2b1405; } .sq .kh__top .kh__cta { background: #2b1405; color: #fff0d6; }
-  #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo, .sx-line__art.is-photo, #app .sx-sumart.is-photo { background: #d9c7a8; } #app .sx-card__art.is-photo, #app .sx-pd__art.is-photo { aspect-ratio: 1 / 1; } .sq .sx-cats__art img { object-fit: cover; }
-  @media (max-width: 860px) { .sq { --h: 400 12.6vw/.98 'Marcellus', serif; } .sq .c1 h2 { font-size: 11vw; } .sq .g3-pin::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 42%; background: linear-gradient(transparent, #e8a45f99 60%); pointer-events: none; } .sq .c1, .sq .c2, .sq .c3, .sq .c4, .sq .c5 { text-shadow: 0 1px 24px #5a1f05cc; } .sq .c5 .g3-b, .sq-pick { text-shadow: none; } }
+  :root { --page: #f0cda4; --ui: 'Manrope', system-ui, sans-serif; --rad: 4px; --card: 0px; } body { font-family: var(--ui); }
+  .sq, .sx-page, .w-home { --h1: 400 clamp(46px, 8.2vw, 146px)/.96 'Marcellus', serif; --hls: -.045em; }
+  .sq { --h: 400 clamp(44px, 6.8vw, 122px)/.97 'Marcellus', serif; --hls: -.045em; --logo: 400 25px/1 'Marcellus', serif; --acfg: #fff4e4; }
+  .sq .g3-ch p { font-weight: 550; }
+  .sq .c0 { left: auto; right: var(--gut); bottom: auto; top: 17%; display: grid; gap: 22px; justify-items: end; text-align: right; width: min(46vw, 640px); } .sq-side { max-width: 30ch; }
+  .sq .c1 { display: grid; gap: 16px; } .sq .c1 h2 { max-width: 3.4em; } .sq .c2 { text-align: center; } .sq .c2 h2 { font-size: clamp(60px, 11vw, 200px); }
+  .sq .c3 { display: grid; gap: 20px; justify-items: end; text-align: right; } .sq .c3 h2 { max-width: 6em; font-size: clamp(42px, 5.4vw, 96px); } .sq .c3 p { max-width: 34ch; }
+  .sq .c4 { display: grid; gap: 18px; } .sq .c4 h2 { max-width: 4.4em; } .sq .c4 p { max-width: 30ch; }
+  .sq .c5 { display: grid; gap: 18px; justify-items: start; } .sq .c6 { display: grid; gap: 22px; } .sq .c6 h2 { max-width: 5em; }
+  .sq-pick { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; } .sq-pick button { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px 0 8px; border: 0; border-radius: 4px; background: #fff1ddb3; color: #2b1405; font: 600 15px/1 var(--ui); cursor: pointer; transition: background .25s, color .25s; } .sq-pick button[aria-pressed="true"] { background: #2b1405; color: #ffefd6; } .sq-pick i { width: 30px; height: 30px; border-radius: 50%; background: var(--c); border: 6px solid var(--d); }
+  .fx-tag { font-family: var(--ui); } .fx-tag i { background: #b4430f; box-shadow: 0 0 0 5px #b4430f2e; border-radius: 50%; }
+  .w-grid { grid-template-columns: repeat(12, 1fr) !important; gap: 60px 20px !important; } .w-card { grid-column: span 4; } .w-card:nth-child(6n + 1) { grid-column: span 8; } .w-card:nth-child(6n + 2) { align-self: end; } .w-card:nth-child(6n) { grid-column: span 8; } .w-card:nth-child(6n + 5) { align-self: end; }
+  .w-tool { display: grid; gap: 26px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .sq-dg p { margin: 0; font: 600 clamp(110px, 29vw, 520px)/1.1 'Noto Naskh Arabic', serif; color: var(--ac); display: flex; align-items: baseline; gap: .04em; font-variant-numeric: tabular-nums; } .sq-dg i { font-style: normal; opacity: .5; } .sq-dg small { font-size: .3em; margin-left: .3em; opacity: .7; min-width: 2.4ch; } .sq-dg span { font-size: 19px; }
+  .sq-st { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4vw; align-items: center; } .sq-st svg { width: 100%; overflow: visible; } .sq-st > div { display: grid; gap: 16px; justify-items: start; } .sq-st label { width: 100%; } .sq-st label b { float: right; color: var(--ac); font-size: 20px; } .sq-st p { margin: 0; font-size: 18px; } .sq-st .sq-sh { font: 400 clamp(54px, 7.4vw, 128px)/1 'Marcellus', serif; letter-spacing: -.045em; } .sq-st button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 4px; background: #2b1405; color: #ffefd6; font: 600 16px/1 var(--ui); cursor: pointer; }
+  .sq-sz { display: grid; grid-template-columns: 1.4fr 1fr; gap: 5vw; align-items: center; } .sq-ls { display: flex; justify-content: space-between; } .sq-ls span { font: 400 clamp(110px, 18vw, 320px)/.9 'Marcellus', serif; opacity: .16; transition: opacity .35s, color .35s; } .sq-ls .on { opacity: 1; color: var(--ac); } .sq-sz label b { float: right; color: var(--ac); font-size: 22px; } .sq-sz p { font-size: 20px; max-width: 30ch; }
+  @media (max-width: 900px) { .sq { --h: 400 12.8vw/.98 'Marcellus', serif; } .sq .g3-ch.c0 { top: auto; bottom: 26px; left: var(--gut); right: var(--gut); width: auto; justify-items: start; text-align: left; gap: 12px; } .sq .c2 h2 { font-size: 17vw; } .sq .c3 { justify-items: start; text-align: left; } .sq .c3 h2 { font-size: 11.6vw; } .sq-pick button { min-height: 44px; font-size: 14px; } .w-grid { gap: 36px 14px !important; } .w-card { grid-column: span 6 !important; } .w-card:nth-child(5n + 1) { grid-column: span 12 !important; } .sq-st, .sq-sz { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-window.SHOPS = { saqr: (function () {
-  const I = (n, id, name, price, cat, desc, tag, specs) => ({ id, name, price, cat, desc, tag, img: `img/p${n}.webp`, gallery: [`img/p${n}.webp`], specs });
-  const SP = (cs, mv, wr) => [['Case', cs], ['Movement', mv], ['Crystal', 'Sapphire'], ['Water', wr]];
-  return {
-    tone: 'light', unit: 'watches', unitOne: 'watch', cta: ['Shop watches', '#/shop'], homeEye: 'The Hunter collection', homeTitle: 'Nine watches. One falcon.',
-    shopTitle: 'All watches', shopLede: 'Every SAQR watch has sapphire crystal and a two year warranty. Delivered across Jordan, pay when it reaches you.',
-    cats: ['Hunter', 'Desert', 'Night'], opts: ['Strap size', ['S (15 to 17 cm)', 'M (17 to 19 cm)', 'L (19 to 21 cm)'], 1],
-    featured: ['saker-40', 'emerald', 'sahara-gold', 'deep-navy'],
-    items: [
-      I(1, 'saker-40', 'Saker 40', 340, 'Hunter', 'Black sunray dial with a falcon engraved in gold, 40 mm steel case and a black leather strap. The face of Hunter.', 'Hunter', SP('40 mm steel', 'Automatic', '100 m')),
-      I(2, 'emerald', 'Emerald 40', 360, 'Hunter', 'Deep green sunray dial that changes with the light, on a steel bracelet.', 'New', SP('40 mm steel', 'Automatic', '100 m')),
-      I(5, 'ice', 'Ice 39', 320, 'Hunter', 'Ice blue dial, polished hands, a slim 39 mm case that fits every wrist.', '', SP('39 mm steel', 'Automatic', '100 m')),
-      I(3, 'sahara-gold', 'Sahara Gold', 690, 'Desert', 'Champagne dial in a 42 mm gold tone case on brown leather. Made for evenings.', 'Best seller', SP('42 mm gold tone steel', 'Automatic', '50 m')),
-      I(8, 'dune', 'Dune 40', 290, 'Desert', 'Sand beige dial and an olive rubber strap. Light enough for a long day outside.', '', SP('40 mm steel', 'Automatic', '100 m')),
-      I(7, 'moon', 'Moon 38', 590, 'Desert', 'White dial with a moon phase, rose gold tone case, tan leather strap.', '', SP('38 mm rose gold tone steel', 'Automatic with moon phase', '50 m')),
-      I(4, 'ember', 'Ember 41', 380, 'Night', 'Black ceramic case, black dial and bright orange hands that glow at night.', 'New', SP('41 mm ceramic', 'Automatic', '100 m')),
-      I(6, 'falconer', 'Falconer Chrono', 520, 'Night', 'Grey titanium chronograph with three subdials, on a grey fabric strap.', '', SP('42 mm titanium', 'Automatic chronograph', '100 m')),
-      I(9, 'deep-navy', 'Deep Navy', 450, 'Night', 'A 43 mm diver with a navy dial, a rotating bezel and a steel bracelet.', '', SP('43 mm steel', 'Automatic', '300 m'))
-    ],
-    perks: [['Free delivery over 70 JOD', '2 JOD inside Amman, 3 JOD outside.'], ['Pay on delivery', 'Cash or CliQ, when it reaches you.'], ['2 year warranty', 'On every movement.'], ['Free sizing', 'We fit the bracelet to your wrist.']],
-    info: [['Delivery', 'Inside Amman 2 JOD, outside Amman 3 JOD, free over 70 JOD. Every watch is insured on the way.'], ['Warranty', 'Two years on the movement. Free service in the first year.'], ['Payment', 'Cash on delivery or CliQ transfer.']],
-    fee: 2, free: 70,
-    about: { title: 'Made like the falcon.', lede: 'SAQR makes watches that are light, exact and built for the sun.', art: 0,
-      body: ['We named SAQR after the saker falcon, the hunter that has flown over the deserts of Arabia for thousands of years. It sees far, it moves fast, and it is never late.', 'Every SAQR watch has a sapphire crystal, an automatic movement and a case finished by hand. We test each one for a week before it leaves us.', 'We make small runs. When a dial is gone, the next collection takes its place.'],
-      nums: [['9', 'watches this season'], ['7 days', 'tested before shipping'], ['2 years', 'warranty']],
-      values: [['Exact', 'Every watch is tested for a full week.'], ['Light', 'Cases shaped to sit close to the wrist.'], ['Honest', 'Clear prices, delivered to your door.']] },
-    contact: { title: 'Visit the atelier.', lede: 'Try every watch on, and we size the bracelet while you wait.', address: ['Rainbow Street 18', 'Amman, Jordan'], hours: [['Saturday to Thursday', '11:00 to 22:00'], ['Friday', '16:00 to 22:00']], reach: ['Phone and WhatsApp on the real site', 'hello@saqr.example'], topics: ['Choosing a watch', 'An order', 'Service'] },
-    faq: [['Are the watches automatic?', 'Yes, all of them. They wind as you wear them.'], ['Can you size the bracelet?', 'Yes, free, in the atelier or before we ship.'], ['Is there a warranty?', 'Two years on the movement.']]
-  };
-})() };
-</script>
-<script src="../../shop.js"></script>
-<script>
-mountShop(document.getElementById('app'), { id: 'saqr', name: 'SAQR', line: 'Watches made like the falcon.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12 C9 10 13 12 16 17 C19 12 23 10 30 12 C25 13 21 16 17.4 24 L16 28 L14.6 24 C11 16 7 13 2 12 Z" fill="currentColor"/></svg>',
-  v: { bg: '#f3dcb4', fg: '#2b1405', ac: '#b4430f', mu: '#7a5a3a', df: "'Marcellus', Georgia, serif" } }, { cta: 'Shop watches', brand: 'SAQR' });
+mountWorldShop(document.getElementById('app'), { id: 'saqr', name: 'SAQR', line: 'It was here before us.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12C9 10 13 12 16 17 19 12 23 10 30 12 25 13 21 16 17.4 24L16 28 14.6 24C11 16 7 13 2 12Z" fill="currentColor"/></svg>',
+  v: { bg: '#f0cda4', fg: '#2b1405', ac: '#a83c0c', mu: '#7b5230', df: "'Marcellus', serif" } }, { cta: 'Walk to the perches', brand: 'SAQR' });
 </script>
 </body>
 </html>

@@ -98,3 +98,4 @@
 @media (max-width: 900px) { .w-acts { flex-wrap: nowrap !important; right: 0; overflow-x: auto; scrollbar-width: none; padding-right: 16px; } .w-acts::-webkit-scrollbar { display: none; } .w-acts button { flex: none; white-space: nowrap; padding: 0 14px; } }
 @media (max-width: 900px) { .w-page { padding-top: 20px; } .b-top { min-height: 0; padding-top: 104px; padding-bottom: 34px; gap: 18px; } .b-top + .w-b { padding-top: 34px; } }
 @media (max-width: 900px) { .w-b > *, .w-tool, .w-tool > * { min-width: 0; max-width: 100%; } .b-tool { grid-template-columns: minmax(0, 1fr) !important; } }
+#app > * { overflow-x: clip; }
