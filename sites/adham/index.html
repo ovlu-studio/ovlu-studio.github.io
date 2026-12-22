@@ -4,62 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ADHAM perfumes</title>
-<meta name="description" content="ADHAM is a concept perfume house by OVLU web studio. A living black liquid rises as a horse, runs under the moon and settles into crystal, in real-time 3D.">
+<meta name="description" content="ADHAM is a concept perfume house by OVLU web studio. Nine crystal bottles with horse heads live in a stable at night, and one spray turns into a horse.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
 <link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  :root { --page: #07040d; --ui: 'Jost', system-ui, sans-serif; } body { font-family: var(--ui); }
-  .ad { --h: 400 clamp(44px, 7vw, 124px)/1 'Italiana', serif; --hls: -.03em; --logo: 400 25px/1 'Italiana', serif; --giant: 400 clamp(90px, 25vw, 400px)/.8 'Italiana', serif; --rad: 4px; --acfg: #1a0c00; } .ad .g3-ch p { font-size: 20px; color: #d9cde6; }
-  .ad .c0 { display: grid; gap: 22px; } .ad .c0 h1 { font-size: clamp(76px, 14vw, 250px); line-height: .84; letter-spacing: -.05em; } .ad-side { display: grid; gap: 22px; justify-items: start; }
-  .ad .c1, .ad .c4 { display: grid; gap: 18px; } .ad .c1 h2, .ad .c4 h2 { max-width: 5.4em; } .ad .c2, .ad .c3 { text-align: center; }
-  .ad .c3 h2 { font-size: clamp(52px, 10vw, 180px); }
-  .ad .c5 { display: grid; gap: 18px; justify-items: start; }
-  .ad-pick { display: flex; gap: 10px; } .ad-pick button { width: 46px; height: 46px; border: 0; padding: 0; clip-path: polygon(50% 0, 92% 25%, 92% 75%, 50% 100%, 8% 75%, 8% 25%); background: linear-gradient(135deg, #fffc, transparent 32%), linear-gradient(var(--c), color-mix(in srgb, var(--c) 40%, #000)); cursor: pointer; opacity: .5; transition: opacity .25s, transform .25s; } .ad-pick button[aria-pressed="true"] { opacity: 1; transform: scale(1.18); }
-  @media (max-width: 860px) { .ad { --h: 400 13vw/1 'Italiana', serif; } .ad .c0 h1 { font-size: 27vw; } .ad .c3 h2 { font-size: 16vw; } .ad .g3-ch p { font-size: 18px; } .ad .g3-pin::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, #07040dcc 75%); pointer-events: none; } }
+  :root { --page: #08060d; --ui: 'Jost', system-ui, sans-serif; --rad: 0px; --card: 0px; } body { font-family: var(--ui); }
+  .ad, .sx-page, .w-home { --h1: 400 clamp(64px, 12vw, 220px)/.88 'Italiana', Didot, serif; --hls: -.03em; }
+  .ad { --h: 400 clamp(54px, 8.4vw, 156px)/.96 'Italiana', Didot, serif; --hls: -.03em; --logo: 400 27px/1 'Italiana', Didot, serif; --acfg: #1a0c00; }
+  .ad .c0 { display: grid; gap: 18px; } .ad .c0 h1 { font-size: clamp(110px, 21vw, 400px); line-height: .78; letter-spacing: -.055em; } .ad-side { max-width: 34ch; }
+  .ad .c1 { left: auto; right: var(--gut); display: grid; gap: 18px; max-width: 46vw; } .ad .c1 h2, .ad .c3 h2 { max-width: 5.4em; } .ad .c2 { display: grid; gap: 18px; } .ad .c2 h2 { max-width: 4em; } .ad .c3 { left: auto; right: var(--gut); max-width: 46vw; } .ad .c4 { display: grid; gap: 18px; } .ad .c4 h2 { max-width: 4.6em; } .ad .c5 { display: grid; gap: 24px; justify-items: center; text-align: center; left: var(--gut); right: var(--gut); } .ad .c5 h2 { font-size: clamp(70px, 12vw, 230px); }
+  .ad .g3-ch p { color: #e6dcf2; font-size: 20px; }
+  .fx-tag { font-family: var(--ui); } .fx-tag i { background: #e9b866; box-shadow: 0 0 0 5px #e9b8662e; border-radius: 50%; }
+  .w-grid { grid-template-columns: repeat(9, 1fr) !important; gap: 0 !important; } .w-card { grid-column: span 3; box-shadow: inset 0 0 0 1px #e9b86622; } .w-card:nth-child(9n + 1) { grid-column: span 6; } .w-card:nth-child(9n + 9) { grid-column: span 9; } .w-card:nth-child(9n + 6) { grid-column: span 6; }
+  .w-tool { display: grid; gap: 26px; } input[type=range] { accent-color: var(--ac); width: 100%; min-height: 44px; }
+  .ad-ch { display: flex; flex-wrap: wrap; gap: 8px; } .ad-ch span { flex: 1 0 100%; color: var(--mu); font-size: 17px; } .ad-ch button { min-height: 46px; padding: 0 18px; border: 1px solid #ffffff26; background: none; color: var(--fg); font: 400 18px/1 var(--ui); cursor: pointer; transition: background .25s, color .25s, border-color .25s; } .ad-ch button[aria-pressed="true"] { background: var(--c, var(--ac)); border-color: var(--c, var(--ac)); color: #120a02; }
+  .ad-hr { display: grid; grid-template-columns: minmax(260px, 1fr) 1.1fr; gap: 6vw; align-items: center; } .ad-hr > div:last-child { display: grid; gap: 24px; } .ad-dl svg { width: 100%; max-width: 560px; display: block; overflow: visible; } .ad-dl circle { fill: #0f0b17; stroke: #e9b86655; stroke-width: .8; } .ad-dl line { stroke: #e9b866; stroke-width: 1; } .ad-dl .h { stroke: #f4ecff; stroke-width: 1.6; stroke-linecap: round; transform-origin: 100px 100px; transition: transform .2s; } .ad-dl path { fill: none; stroke: var(--c); stroke-width: 9; transition: opacity .3s, stroke .3s; } .ad-hr label b { float: right; font-weight: 500; color: var(--ac); } .ad-hr p { margin: 0; font-size: 19px; } .ad-now { font: 400 clamp(48px, 6.4vw, 110px)/1 'Italiana', Didot, serif !important; letter-spacing: -.02em; color: var(--c); min-height: 1.1em; }
+  .ad-pr { display: grid; grid-template-columns: auto 1fr auto; gap: 30px 4vw; align-items: center; } .ad-ch.col { flex-direction: column; } .ad-ch.col span { flex: none; } .ad-ch.col button { text-align: left; } .ad-gl { position: relative; aspect-ratio: 1.5; } .ad-gl i, .ad-gl u { position: absolute; border-radius: 50%; } .ad-gl i { width: 58%; aspect-ratio: 1; top: 6%; background: radial-gradient(circle at 34% 28%, #ffffffb8, transparent 16%), radial-gradient(circle at 62% 76%, color-mix(in srgb, var(--c), #fff 30%), transparent 42%), radial-gradient(circle at 50% 50%, var(--c), color-mix(in srgb, var(--c), #000 72%) 78%); mix-blend-mode: screen; transition: background .4s; } .ad-gl i:first-child { left: 0; } .ad-gl i:nth-child(2) { right: 0; } .ad-gl u { width: 30%; aspect-ratio: .52; left: 35%; top: 19%; background: radial-gradient(ellipse, var(--c), transparent 70%); filter: blur(8px) brightness(1.4); mix-blend-mode: screen; } .ad-vd { grid-column: 1 / -1; text-align: center; } .ad-vd b { font: 400 clamp(40px, 5.4vw, 92px)/1 'Italiana', Didot, serif; letter-spacing: -.02em; } .ad-vd p { margin: 14px auto 0; max-width: 46ch; font-size: 19px; }
+  .ad-nt { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: center; } .ad-nt > div { display: grid; gap: 30px; } .ad-rs { display: grid; gap: 6px; color: inherit; text-decoration: none; } .ad-rs img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: 10px; } .ad-rs b { font: 400 clamp(38px, 4.4vw, 74px)/1 'Italiana', Didot, serif; } .ad-rs span { color: var(--mu); font-size: 19px; }
+  @media (max-width: 900px) { .ad { --h: 400 14.5vw/.98 'Italiana', Didot, serif; } .ad .c0 h1 { font-size: 33vw; } .ad .c1, .ad .c3 { left: var(--gut); right: var(--gut); max-width: none; } .ad .c5 { justify-items: start; text-align: left; } .ad .c5 h2 { font-size: 17vw; } .ad .g3-ch p { font-size: 18px; } .w-card { grid-column: span 9 !important; } .w-card:nth-child(3n + 2), .w-card:nth-child(3n + 3) { grid-column: span 9 !important; } .ad-hr, .ad-nt { grid-template-columns: 1fr; } .ad-dl svg { max-width: 300px; margin: auto; } .ad-ch button { padding: 0 14px; font-size: 17px; } .ad-pr { grid-template-columns: 1fr 1fr; gap: 24px 12px; } .ad-gl { grid-column: 1 / -1; order: 3; } .ad-vd { order: 4; } .ad-ch.col button { padding: 0 10px; font-size: 16px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
 <script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-window.SHOPS = { adham: (function () {
-  const I = (n, id, name, price, cat, desc, tag, notes) => ({ id, name, price, cat, desc, tag, img: `img/p${n}.webp`, gallery: [`img/p${n}.webp`], specs: [['Top', notes[0]], ['Heart', notes[1]], ['Base', notes[2]], ['Lasts', notes[3] || '10 to 12 hours']] });
-  return {
-    tone: 'dark', unit: 'bottles', unitOne: 'bottle', cta: ['Shop perfumes', '#/shop'], homeEye: 'Moon Ride', homeTitle: 'Nine scents for the night.',
-    shopTitle: 'All perfumes', shopLede: 'Every ADHAM perfume is poured by hand in Amman and comes with a free sample of another. Pay when it reaches you.',
-    cats: ['Oud', 'Rose', 'Fresh'], opts: ['Size', ['30 ml', '50 ml', '100 ml'], 1],
-    featured: ['adham-noir', 'rose-taif', 'oud-night', 'gift-set'],
-    items: [
-      I(1, 'adham-noir', 'Adham Noir', 85, 'Oud', 'Amber, saffron and smoked oud under a black stone horse head cap. The face of Moon Ride.', 'Moon Ride', ['Saffron', 'Amber', 'Smoked oud']),
-      I(4, 'oud-night', 'Oud Night', 95, 'Oud', 'Dark and deep: aged oud, leather and a little vanilla.', 'Best seller', ['Black pepper', 'Leather', 'Aged oud', '12 hours and more']),
-      I(7, 'honey-sand', 'Honey Sand', 70, 'Oud', 'Warm honey, tobacco leaf and sandalwood. Soft, close to the skin.', '', ['Honey', 'Tobacco leaf', 'Sandalwood'])
-      ,I(2, 'rose-taif', 'Rose Taif', 80, 'Rose', 'Deep red rose with saffron and a heart of oud. Under a gold horse head cap.', 'New', ['Saffron', 'Taif rose', 'Oud']),
-      I(5, 'lilac-moon', 'Lilac Moon', 65, 'Rose', 'Soft lilac, iris and white musk. Light enough for every day.', '', ['Pink pepper', 'Iris and lilac', 'White musk']),
-      I(3, 'white-marble', 'White Marble', 70, 'Fresh', 'Champagne coloured, with bergamot, neroli and clean cedar.', '', ['Bergamot', 'Neroli', 'Cedar', '8 hours']),
-      I(6, 'dead-sea', 'Dead Sea', 60, 'Fresh', 'Salt air, sea minerals and cool vetiver, named after the lowest place on earth.', 'New', ['Sea salt', 'Sage', 'Vetiver', '8 hours']),
-      I(8, 'emerald-wadi', 'Emerald Wadi', 75, 'Fresh', 'Green fig, mint leaf and vetiver, under a black onyx cap.', '', ['Fig leaf', 'Mint', 'Vetiver']),
-      I(9, 'gift-set', 'Moon Ride Set', 110, 'Oud', 'Three 30 ml bottles of Honey Sand, Rose Taif and Dead Sea in a black box.', 'Gift', ['Three scents', 'Three scents', 'Three scents', '10 to 12 hours'])
-    ],
-    perks: [['Free delivery over 70 JOD', '2 JOD inside Amman, 3 JOD outside.'], ['Pay on delivery', 'Cash or CliQ, when it reaches you.'], ['Free sample', 'With every order.'], ['Gift wrapping', 'Free, with a handwritten card.']],
-    info: [['Delivery', 'Inside Amman 2 JOD, outside Amman 3 JOD, free over 70 JOD.'], ['Returns', 'Sealed bottles within 7 days. Opened bottles cannot be returned.'], ['Payment', 'Cash on delivery or CliQ transfer.']],
-    fee: 2, free: 70,
-    about: { title: 'Poured by hand.', lede: 'ADHAM makes perfumes for the night, in a small studio in Amman.', art: 0,
-      body: ['Adham is the old Arabic name for a black horse. It is fast, proud and never forgotten. That is how we want a perfume to feel.', 'We blend every scent in small batches and let it rest for six weeks before we pour it into the bottle by hand.', 'Our oud is aged, our rose is grown on mountain terraces, and our saffron is picked by hand at dawn.'],
-      nums: [['9', 'perfumes'], ['6 weeks', 'resting before pouring'], ['12 h', 'on the skin']],
-      values: [['Small batches', 'Each one blended, rested and poured by hand.'], ['Real ingredients', 'Oud, rose and saffron, not shortcuts.'], ['Try first', 'A free sample with every order.']] },
-    contact: { title: 'Visit the studio.', lede: 'Smell every perfume before you choose. We will pour you a sample.', address: ['Jabal Amman, Second Circle', 'Amman, Jordan'], hours: [['Saturday to Thursday', '12:00 to 23:00'], ['Friday', '16:00 to 23:00']], reach: ['Phone and WhatsApp on the real site', 'hello@adham.example'], topics: ['Choosing a scent', 'An order', 'A gift'] },
-    faq: [['How long does it last?', 'Most of our perfumes last 10 to 12 hours on the skin.'], ['Can I try before I buy?', 'Yes. Every order comes with a free sample, and the studio is open every day.'], ['Do you wrap gifts?', 'Yes, free, with a handwritten card.']]
-  };
-})() };
-</script>
-<script src="../../shop.js"></script>
-<script>
-mountShop(document.getElementById('app'), { id: 'adham', name: 'ADHAM', line: 'Perfumes for the night.', logo: '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M9 1h6v4h-6z M10 5h4v3h-4z M4 9.5Q4 8 6 8h12q2 0 2 1.5V25q0 2-2 2H6q-2 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
-  v: { bg: '#07050b', fg: '#f1eaf7', ac: '#e8a64a', mu: '#8f86a0', df: "'Italiana', serif" } }, { cta: 'Shop perfumes', brand: 'ADHAM' });
+mountWorldShop(document.getElementById('app'), { id: 'adham', name: 'ADHAM', line: 'Perfumes for the night.', logo: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8.5 28 C4 21 4.500 7 16 4.500 C27.500 7 28 21 23.500 28 L19.500 27 C22.500 20 22.500 11 16 9 C9.500 11 9.500 20 12.500 27 Z" fill="currentColor"/></svg>',
+  v: { bg: '#08060d', fg: '#f4ecff', ac: '#e9b866', mu: '#a79bb8', df: "'Italiana', Didot, serif" } }, { cta: 'Walk the stable', brand: 'ADHAM' });
 </script>
 </body>
 </html>
