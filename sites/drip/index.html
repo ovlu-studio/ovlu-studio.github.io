@@ -2,84 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRIP LAB concept site</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DRIP coffee bar</title>
+<meta name="description" content="DRIP is a concept coffee bar by OVLU web studio. Pour a leaf by scrolling, walk round the round bar and watch your order fall into a cup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Saira+Extra+Condensed:wght@500;800&family=DM+Serif+Display&family=Bebas+Neue&family=Alfa+Slab+One&family=Cinzel:wght@400;700&family=Unbounded:wght@400;800&family=Syne:wght@500;800&family=Outfit:wght@300;500;700&family=Gloock&family=JetBrains+Mono:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../ovlu.css">
-<link rel="stylesheet" href="../../demos.css">
-<link rel="stylesheet" href="../../kit.css">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shop.css">
+<link rel="stylesheet" href="../../stage.css">
+<link rel="stylesheet" href="../../world.css">
 <style>
-  html, body { height: 100%; background: #efe6d8; }
-  #app { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
-  .by { position: fixed; right: 12px; bottom: 12px; z-index: 60; font: 600 11px/1 "Instrument Sans", sans-serif; letter-spacing: .08em; padding: 9px 12px; border-radius: 999px; background: #000c; color: #fff; }
+  :root { --page: #efe6d8; --ui: 'Bricolage Grotesque', system-ui, sans-serif; --rad: 999px; --card: 34px; } body { font-family: var(--ui); }
+  .dr, .sx-page, .w-home { --h1: 800 clamp(46px, 8vw, 142px)/.86 'Bricolage Grotesque', sans-serif; --hls: -.055em; }
+  .dr { --h: 800 clamp(46px, 7.6vw, 134px)/.86 'Bricolage Grotesque', sans-serif; --logo: 800 26px/1 'Bricolage Grotesque', sans-serif; --acfg: #17120d; }
+  .dr h1, .dr h2 { letter-spacing: -.055em; } .dr .c0 { bottom: 50%; transform: translateY(50%); display: grid; gap: 26px; } .dr .c0 h1 { max-width: 4.6em; } .dr .c0 p { max-width: 32ch; }
+  .dr .c1 { bottom: 50%; transform: translateY(50%); } .dr .c1 h2 { max-width: 3.4em; } .dr .c2 { left: auto; right: 3vw; bottom: 50%; transform: translateY(50%); display: grid; gap: 24px; } .dr .c2 h2 { max-width: 4.6em; }
+  .dr .c3 { bottom: 50%; transform: translateY(50%); display: grid; gap: 22px; } .dr .c3 h2 { max-width: 4em; } .dr .c3 p { max-width: 30ch; } .dr .c4 { display: grid; gap: 22px; }
+  .g3-b.alt { background: #17120d; color: #efe6d8; border-color: #17120d; } .fx-tag i { background: #ff4a12; box-shadow: 0 0 0 6px #ff4a1233; }
+  /* the menu lies on coasters */
+  .w-grid { grid-template-columns: repeat(4, 1fr); gap: 46px 26px; } .w-card { text-align: center; } .w-card a > :first-child { border-radius: 50%; overflow: hidden; aspect-ratio: 1; transition: transform .7s cubic-bezier(.2,.9,.2,1), box-shadow .5s; } .w-card a > :first-child { box-shadow: 0 0 0 9px #e2d6c3; } .w-card:hover a > :first-child { transform: rotate(-9deg) scale(1.04); box-shadow: 0 0 0 9px #ff4a12; } .w-card a > :first-child img { width: 100%; height: 100%; object-fit: cover; } .w-card__t { justify-content: center; margin-top: 22px; } .w-card:nth-child(even) { margin-top: 60px; }
+  .w-tool { display: grid; gap: 22px; } input[type=range] { accent-color: #ff4a12; width: 100%; min-height: 44px; }
+  .dr-mix { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6vw; align-items: center; } .dr-mix output { font: 800 clamp(48px, 7vw, 116px)/.9 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; display: block; } .dr-mix p { font-size: 20px; margin: 14px 0 26px; } .dr-mix label { display: grid; grid-template-columns: 80px 1fr; align-items: center; font-weight: 600; }
+  .dr-gl { position: relative; height: min(52vh, 460px); max-width: 300px; width: 100%; margin: auto; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); background: #ffffff66; box-shadow: inset 14px 0 18px -12px #fff, inset -14px 0 22px -10px #0002; border-bottom: 14px solid #ffffffb0; overflow: hidden; } .dr-gl i { position: absolute; left: 0; right: 0; bottom: 0; transition: height .6s cubic-bezier(.2,.9,.2,1), bottom .6s cubic-bezier(.2,.9,.2,1); } .dr-gl .m { height: calc(var(--m) * 100%); background: linear-gradient(#d9b48c, #f4e6d2 40%); } .dr-gl .c { bottom: calc(var(--m) * 100% - 1px); height: calc(var(--c) * 100%); background: linear-gradient(#8a5225 0 7%, #3a1a08 16%, #5a2f14 80%, #b98a5e); } .dr-gl .f { bottom: calc((var(--c) + var(--m)) * 100% - 1px); height: calc(var(--f) * 100%); background: #fbf3e6; } .dr-gl .i { display: none; }
+  .dr-gl b { position: absolute; width: 27%; aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #ffffffb8, #ffffff30 50%, #ffffff80); border: 1px solid #ffffff90; opacity: 0; translate: 0 -300px; transition: opacity .3s, translate .6s cubic-bezier(.3,1.4,.5,1), bottom .6s; } .dr-gl b.on { opacity: 1; translate: 0 0; } .dr-gl b:nth-of-type(1) { left: 18%; rotate: 14deg; } .dr-gl b:nth-of-type(2) { left: 52%; rotate: -20deg; } .dr-gl b:nth-of-type(3) { left: 36%; rotate: 38deg; } .dr-gl b:nth-of-type(4) { left: 60%; rotate: 8deg; }
+  .dr-late { display: grid; gap: 14px; } .dr-late output { font: 800 clamp(44px, 8vw, 132px)/.9 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; } .dr-late p { max-width: 46ch; } .dr-late svg { width: 100%; height: 150px; color: #17120d; } .dr-late [data-f] { fill: #ff4a12; opacity: .85; }
+  .dr-brew { display: grid; grid-template-columns: auto 1fr; gap: 5vw; align-items: center; } .dr-dial { position: relative; width: min(74vw, 340px); } .dr-dial svg { width: 100%; rotate: -90deg; display: block; } .dr-dial circle { fill: none; stroke: #17120d22; stroke-width: 12; } .dr-dial .p { stroke: #ff4a12; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: butt; } .dr-dial div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; } .dr-dial output { font: 800 84px/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.05em; font-variant-numeric: tabular-nums; } .dr-dial span { font-size: 22px; font-weight: 600; } .dr-brew p { font: 600 clamp(22px, 2.6vw, 38px)/1.15 'Bricolage Grotesque', sans-serif; margin: 0 0 22px; min-height: 3.4em; }
+  @media (max-width: 900px) { .dr { --h: 800 15vw/.88 'Bricolage Grotesque', sans-serif; } .dr .g3-ch.c0, .dr .g3-ch.c1, .dr .g3-ch.c2, .dr .g3-ch.c3 { bottom: 26px; transform: none; gap: 14px; left: 20px; right: 20px; } .w-grid { grid-template-columns: 1fr 1fr !important; gap: 34px 20px; } .w-card a > :first-child { box-shadow: 0 0 0 6px #e2d6c3; } .w-card:nth-child(even) { margin-top: 34px; } .dr-mix, .dr-brew { grid-template-columns: 1fr; } .dr-gl { height: 300px; max-width: 200px; } }
 </style>
 </head>
 <body>
 <main id="app"></main>
 <span class="by">Site by OVLU</span>
-<script src="../../demos.js"></script>
-<script src="../../kit.js"></script>
-<script src="../../catalogs.js"></script>
-<script src="../../shop.js"></script>
+<script src="app.js"></script>
+<script src="site.js"></script>
+<script src="../../world.shop.js"></script>
 <script>
-mountShop(document.getElementById('app'), DEMOS.find(function (d) { return d.id === 'drip'; }), {
- "tone": "light",
- "nav": [
-  [
-   "Menu",
-   "#k-try"
-  ],
-  [
-   "Beans",
-   "#k-more"
-  ],
-  [
-   "Find us",
-   "#k-end"
-  ]
- ],
- "cta": "Order ahead",
- "try": "Build a cup",
- "badge": [
-  "New",
-  "Ethiopian Guji on the bar"
- ],
- "h1": "Coffee,|*your way.*",
- "lede": "Specialty coffee roasted every Tuesday. Pick your strength, milk and sweetness, and we name the cup after you.",
- "stats": [
-  [
-   "Tue",
-   "roast day"
-  ],
-  [
-   "3 min",
-   "average wait"
-  ],
-  [
-   "7:00",
-   "we open"
-  ]
- ],
- "manifesto": "We weigh every shot, taste every roast and change the beans every month. You only need to decide how you like it.",
- "vars": {
-  "emc": "var(--ac)",
-  "emo": "1",
-  "dw": "800",
-  "tr": "-.045em",
-  "lh": ".92",
-  "acont": "start",
-  "scrim": "linear-gradient(180deg, rgb(239 230 216 / .8) 0%, rgb(239 230 216 / .55) 48%, rgb(239 230 216 / 0) 66%, rgb(239 230 216 / .5) 100%)",
-  "mi": "16% 0 0 0",
-  "hbg": "#eee6da",
-  "mask": "linear-gradient(180deg, transparent 0%, #000 14%)"
- },
- "video": "hero.mp4",
- "poster": "hero.jpg",
- "pos": "50% 70%"
-});
+mountWorldShop(document.getElementById('app'), { id: 'drip', name: 'DRIP', line: 'A round bar in Jabal Al Weibdeh. Open at six.', logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 3C34 17 39 24 39 31a15 15 0 0 1-30 0C9 24 14 17 24 3Z"/></svg>',
+  v: { bg: '#efe6d8', fg: '#17120d', ac: '#ff4a12', mu: '#6d6153', df: "'Bricolage Grotesque', sans-serif" } }, { cta: 'Walk round the bar', brand: 'DRIP' });
 </script>
 </body>
 </html>
